@@ -1,0 +1,188 @@
+---
+interface Props { de: boolean; home: string }
+const { de, home } = Astro.props
+---
+<nav>
+  <button type="button" hidden aria-label={de ? 'Menü' : 'Menu'} aria-expanded="false" aria-controls="sections">
+    <span></span><span></span><span></span>
+  </button>
+  <div id="sections">
+    <a href={home + '#about'}><span>{de ? 'Über mich' : 'About'}</span></a>
+    <a href={home + '#experience'}><span>{de ? 'Erfahrung' : 'Experience'}</span></a>
+    <a href={home + '#contact'}><span>{de ? 'Kontakt' : 'Contact'}</span></a>
+    {!home && <span class="indicator" aria-hidden="true"></span>}
+  </div>
+</nav>
+
+<script>
+  const nav = document.querySelector('header nav')!
+  const button = nav.querySelector('button')!
+  const links = document.getElementById('sections')!
+  const narrow = matchMedia('(max-width: 365px)')
+
+  function setOpen(open: boolean) {
+    button.setAttribute('aria-expanded', String(open))
+    links.inert = narrow.matches && !open
+  }
+  function sync() {
+    button.hidden = !narrow.matches
+    setOpen(false)
+  }
+  sync()
+  narrow.addEventListener('change', sync)
+  button.addEventListener('click', () => setOpen(links.inert))
+  links.addEventListener('click', () => setOpen(false))
+  nav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && narrow.matches) {
+      setOpen(false)
+      button.focus()
+    }
+  })
+  function closeOutside(event: Event) {
+    if (narrow.matches && !links.inert && event.target instanceof Node && !nav.contains(event.target)) setOpen(false)
+  }
+  document.addEventListener('pointerdown', closeOutside)
+  document.addEventListener('focusin', closeOutside)
+
+  const marker = links.querySelector<HTMLElement>('.indicator')
+  if (marker) {
+    const items = Array.from(links.querySelectorAll('a'))
+    const sections = items.map(item => document.getElementById(item.hash.slice(1))!)
+    const [, experience, contact] = sections
+    const header = nav.closest('header')!
+    let current: HTMLAnchorElement | undefined
+    let settleTimer: number | undefined
+
+    const trackScroll = () => {
+      if (settleTimer !== undefined) return
+      const start = experience.getBoundingClientRect().top
+      const end = contact.getBoundingClientRect()
+      const line = innerHeight * .4
+      const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+      // On very tall screens both links can lead to the same scroll position.
+      const pastExperience = start < header.offsetHeight - 1
+      const inContact = pastExperience
+        ? end.top <= line || end.bottom <= innerHeight + 1 || atBottom
+        : atBottom && location.hash !== '#experience'
+      const inExperience = start <= line || atBottom
+      highlight(items[inContact ? 2 : inExperience ? 1 : 0])
+    }
+
+    const highlight = (next: HTMLAnchorElement) => {
+      if (next === current) return
+
+      // Move one underline between labels, starting from its visible position
+      // even when a quick scroll interrupts the previous move.
+      const animate = current && !links.inert && !document.documentElement.hasAttribute('data-landing')
+        && matchMedia('(prefers-reduced-motion: no-preference)').matches
+      const before = animate && marker.getBoundingClientRect()
+      current?.removeAttribute('aria-current')
+      current = next
+      current.setAttribute('aria-current', 'location')
+      marker.getAnimations().forEach(animation => animation.cancel())
+      current.querySelector('span')!.append(marker)
+      if (!before) return
+      const after = marker.getBoundingClientRect()
+      const x = before.left - after.left
+      const y = before.top - after.top
+      marker.animate([
+        { transform: `translate(${x}px, ${y}px) scaleX(${before.width / after.width})` },
+        { transform: 'none' }
+      ], {duration: 200, easing: 'cubic-bezier(.2,.7,.3,1)'})
+    }
+
+    // Let native anchor scrolling run, but keep the underline on the chosen
+    // destination until scrolling settles or the visitor takes over.
+    function resumeTracking() {
+      if (settleTimer === undefined) return
+      clearTimeout(settleTimer)
+      settleTimer = undefined
+      trackScroll()
+    }
+    function waitForScrollStop() {
+      clearTimeout(settleTimer)
+      settleTimer = window.setTimeout(resumeTracking, 150)
+    }
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
+          event.altKey || event.shiftKey || !(event.target instanceof Element)) return
+      const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]')
+      if (!link || link.target || link.hasAttribute('download')) return
+      const destination = items.find(item => item.hash === (link.hash || '#about'))
+      if (!destination) return
+      waitForScrollStop()
+      highlight(destination)
+    })
+    window.addEventListener('scroll', () => {
+      if (settleTimer !== undefined) waitForScrollStop()
+      else trackScroll()
+    }, {passive: true})
+    window.addEventListener('wheel', resumeTracking, {passive: true})
+    window.addEventListener('touchmove', resumeTracking, {passive: true})
+    window.addEventListener('keydown', event => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) resumeTracking()
+    })
+    const observer = new ResizeObserver(trackScroll)
+    sections.forEach(section => observer.observe(section))
+    window.addEventListener('resize', trackScroll)
+    window.addEventListener('hashchange', trackScroll)
+    window.addEventListener('pageshow', trackScroll)
+    trackScroll()
+  }
+</script>
+
+<style>
+  #sections { display: flex; flex-wrap: wrap; gap: clamp(12px, 3vw, 30px); }
+  a { padding-block: 6px; }
+  @media (max-width: 700px) {
+    a { font-size: 14px; }
+  }
+  button:not([hidden]) {
+    display: grid;
+    place-content: center;
+    gap: 4px;
+    width: 42px;
+    height: 42px;
+    margin-left: -12px;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+  }
+  button span { width: 18px; height: 1.5px; background: currentColor; }
+  a > span { position: relative; }
+  #sections:has(.indicator) a:hover { text-decoration: none; }
+  @media (hover: hover) {
+    #sections:has(.indicator) a:not([aria-current]):hover { color: var(--muted); }
+  }
+  #sections > .indicator { display: none; }
+  .indicator {
+    position: absolute;
+    inset: calc(50% + 9px) 0 auto;
+    height: 2px;
+    background: var(--green);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+  [aria-expanded=true] span:first-child { transform: translateY(5.5px) rotate(45deg); }
+  [aria-expanded=true] span:nth-child(2) { opacity: 0; }
+  [aria-expanded=true] span:last-child { transform: translateY(-5.5px) rotate(-45deg); }
+  button:not([hidden]) + #sections {
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    gap: 0;
+    padding-block: 4px;
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+    clip-path: inset(0);
+    a { padding-block: 10px; font-size: 15px; outline-offset: -2px; }
+    &[inert] { clip-path: inset(0 0 100%); opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      transition: clip-path 160ms ease-out, opacity 140ms ease-out;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button span { transition: transform 160ms ease-out, opacity 140ms ease-out; }
+  }
+</style>

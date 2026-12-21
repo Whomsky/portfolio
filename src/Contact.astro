@@ -1,0 +1,121 @@
+---
+import Mail from '@tabler/icons/outline/mail.svg'
+import Discord from '@tabler/icons/outline/brand-discord.svg'
+import Copy from '@tabler/icons/outline/copy.svg'
+import Check from '@tabler/icons/outline/check.svg'
+import p from './contentdata/profile.json'
+
+interface Props { de: boolean }
+const { de } = Astro.props
+const copyLabel = de ? 'E-Mail-Adresse kopieren' : 'Copy email address'
+---
+<section id="contact">
+  <h2>{de ? 'Schreib mir' : 'Get in touch'}</h2>
+  <div class="inquiry">
+    <p>{p.invitation[de ? 'de' : 'en']}</p>
+    <div class="channels">
+      <div class="email">
+        <a href={'mailto:' + p.email}>
+          <Mail width="20" height="20" aria-hidden="true" />
+          <span>{p.email}</span>
+        </a>
+        <button type="button" hidden aria-label={copyLabel} title={copyLabel}
+          data-copied={de ? 'E-Mail-Adresse kopiert' : 'Email copied'}
+          data-error={de ? 'Bitte die Adresse manuell kopieren.' : 'Please copy the address manually.'}>
+          <Copy width="16" height="16" aria-hidden="true" />
+          <Check width="16" height="16" aria-hidden="true" />
+        </button>
+      </div>
+      {p.discordInvite?.startsWith('https://discord.gg/') && (
+        <a href={p.discordInvite} rel="noreferrer">
+          <Discord width="20" height="20" aria-hidden="true" />
+          <span>{de ? 'Kontakt über Discord' : 'Contact via Discord'} ↗</span>
+        </a>
+      )}
+      {p.discord && (
+        <div class="profile">
+          {de ? 'Schon befreundet?' : 'Already connected?'}{' '}
+          <a href={'https://discord.com/users/' + p.discord.trim()} rel="noreferrer">
+            {de ? 'Schreib mir eine DM!' : 'DM me!'} ↗
+          </a>
+        </div>
+      )}
+      <span role="status"></span>
+    </div>
+  </div>
+  <p class="business">{p.contact[de ? 'de' : 'en']}</p>
+</section>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('.email button')!
+  const address = document.querySelector<HTMLElement>('.email a span')!
+  const feedback = document.querySelector<HTMLElement>('.channels [role=status]')!
+  if (navigator.clipboard?.writeText) {
+    copy.hidden = false
+    let reset: number
+    copy.addEventListener('click', async () => {
+      clearTimeout(reset)
+      try {
+        await navigator.clipboard.writeText(address.innerText.trim())
+        copy.classList.add('copied')
+        feedback.textContent = copy.dataset.copied!
+      } catch {
+        window.getSelection()?.selectAllChildren(address)
+        feedback.textContent = copy.dataset.error!
+      }
+      reset = window.setTimeout(() => {
+        feedback.textContent = ''
+        copy.classList.remove('copied')
+      }, 2400)
+    })
+  }
+</script>
+
+<style>
+  .inquiry {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    align-items: start;
+    gap: 12px 8%;
+    margin: 20px 0;
+  }
+  .inquiry p { font-size: 18px; letter-spacing: -.01em; }
+  .business { max-width: none; font-size: 14px; }
+  .channels { position: relative; }
+  .email, a { display: flex; align-items: center; }
+  a {
+    font-size: 17px;
+    min-height: 40px;
+    gap: 12px;
+    width: fit-content;
+    text-decoration: underline var(--green);
+    text-underline-offset: 5px;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+  .profile { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .profile a { display: inline; font-size: inherit; white-space: nowrap; }
+  .channels :global(svg) { flex-shrink: 0; stroke-width: 1.7; }
+  button:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-left: 4px;
+    background: none;
+    color: var(--muted);
+    border: 0;
+    cursor: pointer;
+  }
+  button:hover { color: var(--ink); }
+  button.copied :global(svg:first-child), button:not(.copied) :global(svg:last-child) { display: none; }
+  [role=status] {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  @media (max-width: 700px) {
+    .inquiry { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>

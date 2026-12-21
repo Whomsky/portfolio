@@ -1,0 +1,14 @@
+{
+  "prompt": "Want to work together or ask me something? Start a conversation here or DM me!",
+  "start": "Start a conversation",
+  "portfolio": "Full Portfolio",
+  "logos": true,
+  "question": {
+    "en": "What would you like to talk about?",
+    "de": "Worum geht’s?"
+  },
+  "hint": {
+    "en": "A few lines are plenty.",
+    "de": "Ein paar Zeilen reichen."
+  }
+}

@@ -1,0 +1,118 @@
+---
+import Platforms from './Platforms.astro'
+import Contact from './Contact.astro'
+import p from './contentdata/profile.json'
+import { platformsFor, linksFor, referencesFor } from './platforms'
+
+interface Props { de: boolean }
+const { de } = Astro.props
+const groups = Object.groupBy(p.roles, role => role.category[de ? 'de' : 'en'])
+---
+<div class="opening" id="about" role="region" aria-label={de ? 'Über mich' : 'About'}>
+  <section class="intro">
+    <h1>{de ? 'Hey, ich bin' : 'Hey, I’m'} {p.alias}.</h1>
+    <p>{p.intro[de ? 'de' : 'en']}</p>
+    <div class="availability">
+      {p.availability[de ? 'de' : 'en']}
+      <a class="jump" href="#contact">{de ? 'Schreib mir' : 'Get in touch'} <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section class="selected">
+    <h2>{de ? 'Projekte im Fokus' : 'Selected work'}</h2>
+    {p.highlights.map((item, index) => (
+      <article>
+        <div class="identity">
+          {item.logo && <img src={item.logo} width="34" height="34" alt="" />}
+          <div>
+            <h3>
+              <span>{item.name[de ? 'de' : 'en']}</span>
+              <button type="button" aria-expanded="false" aria-controls={'work-' + index}>{item.name[de ? 'de' : 'en']}</button>
+            </h3>
+            <div class="role">{item.title[de ? 'de' : 'en']}</div>
+          </div>
+        </div>
+        <div class="work-copy" id={'work-' + index}>
+          <div class="work-body">
+            <div class="role">{item.title[de ? 'de' : 'en']}</div>
+            <p>{item.description[de ? 'de' : 'en']}</p>
+            <Platforms de={de} names={platformsFor(item.id)} links={linksFor(item.id)} />
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+  <div class="continue">
+    <a class="jump" href="#experience">{de ? 'Alle Projekte' : 'All experience'} <span aria-hidden="true">↓</span></a>
+  </div>
+</div>
+
+<section id="experience">
+  <h2>{de ? 'Erfahrung' : 'Experience'}</h2>
+  {Object.entries(groups).map(([category, roles]) => (
+    <div class="group">
+      <h3>{category}</h3>
+      {roles?.map(role => (
+        <details>
+          <summary>
+            <div>
+              <strong>{role.name}</strong>
+              <div class="role">{role.title[de ? 'de' : 'en']}</div>
+            </div>
+            <Platforms de={de} names={role.platforms} />
+            <small>{role.dates[de ? 'de' : 'en']}</small>
+          </summary>
+          <div class="description">
+            <p>{role.description[de ? 'de' : 'en']}</p>
+            {referencesFor(role).map(link => (
+              <a href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  ))}
+</section>
+
+<Contact de={de} />
+
+<script>
+  const opening = document.querySelector<HTMLElement>('.opening')!
+  const intro = opening.querySelector<HTMLElement>('.intro')!
+  const identities = opening.querySelectorAll<HTMLElement>('.identity')
+  const buttons = opening.querySelectorAll('article button')
+  buttons.forEach(button => button.addEventListener('click', () => {
+    button.closest('article')!.dataset.toggled = ''
+    button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'))
+  }))
+
+  // Measure the actual translated copy. Keep the most spacious layout that fits.
+  // Observe the viewport and header, not the changing height of the articles.
+  const header = document.querySelector('header')!
+  const viewport = document.createElement('div')
+  viewport.style.cssText = 'position:fixed;inset:0;height:100svh;visibility:hidden;pointer-events:none'
+  document.body.append(viewport)
+  function fit() {
+    const height = viewport.getBoundingClientRect().height - header.getBoundingClientRect().height
+    opening.style.minHeight = height + 'px'
+    opening.dataset.measuring = ''
+    for (const mode of ['full','compact','dense','folded','short','minimal']) {
+      opening.dataset.fit = mode
+      if (opening.getBoundingClientRect().height <= height + 1) break
+    }
+
+    // Reserve the collapsed spacing so expanding a row doesn't pull its trigger up.
+    if (buttons[0]?.getClientRects().length) {
+      const introHeight = intro.getBoundingClientRect().height
+      const heights = Array.from(identities, identity => identity.getBoundingClientRect().height)
+      opening.style.setProperty('--intro-height', introHeight + 'px')
+      identities.forEach((identity, i) => identity.style.setProperty('--closed-height', heights[i] + 'px'))
+    }
+    delete opening.dataset.measuring
+  }
+  const observer = new ResizeObserver(fit)
+  observer.observe(viewport)
+  observer.observe(header)
+  document.fonts.ready.then(fit)
+  fit()
+</script>

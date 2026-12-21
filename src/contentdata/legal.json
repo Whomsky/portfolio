@@ -1,0 +1,16 @@
+{
+  "name": "Damian Berner",
+  "address": "c/o COCENTER\nKoppoldstr. 1\n86551 Aichach",
+  "country": {
+    "en": "Germany",
+    "de": "Deutschland"
+  },
+  "phone": "+49 15562 508977",
+  "email": "legal@whomsky.com",
+  "vatId": "",
+  "businessId": "",
+  "extra": {
+    "en": "",
+    "de": ""
+  }
+}

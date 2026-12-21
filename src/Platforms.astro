@@ -1,0 +1,30 @@
+---
+import Discord from '@tabler/icons/outline/brand-discord.svg'
+import YouTube from '@tabler/icons/outline/brand-youtube.svg'
+import Twitch from '@tabler/icons/outline/brand-twitch.svg'
+import Reddit from '@tabler/icons/outline/brand-reddit.svg'
+import Jira from '@tabler/icons/outline/brand-jira.svg'
+import Gamepad from '@tabler/icons/outline/device-gamepad-2.svg'
+import Cube from '@tabler/icons/outline/cube.svg'
+import Hash from '@tabler/icons/outline/hash.svg'
+
+import type { Reference } from './platforms'
+interface Props { names?: string[]; de: boolean; links?: Reference[] }
+const { names = [], de, links = [] } = Astro.props
+const icons = new Map(Object.entries({
+  Discord, YouTube, Twitch, Reddit, Jira, FiveM: Gamepad, Minecraft: Cube, IRC: Hash
+}))
+---
+{names.length > 0 && (
+  <ul class="tags" aria-label={de ? 'Plattformen' : 'Platforms'}>
+    {names.map(name => {
+      const Icon = icons.get(name)
+      const link = links.find(ref => ref.platform === name)
+      const icon = Icon && <Icon aria-hidden="true" width="16" height="16" />
+      return <li>{link
+        ? <a href={link.url} aria-label={name + ' · ' + link.label}>{icon}<span>{name} <span aria-hidden="true">↗</span></span></a>
+        : <>{icon}{name}</>}</li>
+    })}
+  </ul>
+)}
+

@@ -1,0 +1,135 @@
+i18n:
+  default: en
+  locales:
+    - {code: en, label: English}
+    - {code: de, label: Deutsch}
+
+media:
+  input: public/logos
+  output: /logos
+  extensions: [png, jpg, webp, svg]
+
+content:
+  - name: metadata
+    label: Titles and link previews
+    type: file
+    i18n: {scheme: fields}
+    path: src/contentdata/metadata.json
+    fields:
+      - name: home
+        label: Homepage
+        type: object
+        fields:
+          - {name: title, label: "Page title", type: string, required: true, localized: true}
+          - {name: description, label: "Page description", type: text, required: true, localized: true}
+          - {name: headline, label: "Preview image first line", type: string, required: true, localized: true}
+          - {name: subline, label: "Preview image second line", type: string, required: true, localized: true}
+          - {name: socialTitle, label: "Preview title (defaults to page title)", type: string, localized: true}
+          - {name: socialDescription, label: "Preview description (defaults to page description)", type: text, localized: true}
+      - name: imprint
+        label: Legal notice
+        type: object
+        fields:
+          - {name: title, label: "Page title", type: string, required: true, localized: true}
+          - {name: description, label: "Page description", type: text, required: true, localized: true}
+          - {name: socialTitle, label: "Preview title (defaults to page title)", type: string, localized: true}
+          - {name: socialDescription, label: "Preview description (defaults to page description)", type: text, localized: true}
+      - name: privacy
+        label: Privacy notice
+        type: object
+        fields:
+          - {name: title, label: "Page title", type: string, required: true, localized: true}
+          - {name: description, label: "Page description", type: text, required: true, localized: true}
+          - {name: socialTitle, label: "Preview title (defaults to page title)", type: string, localized: true}
+          - {name: socialDescription, label: "Preview description (defaults to page description)", type: text, localized: true}
+      - name: discord
+        label: Discord link previews
+        type: object
+        fields:
+          - {name: portfolio, label: "Portfolio button", type: string, required: true, localized: true}
+          - {name: contact, label: "Contact button", description: "Discord uses the introduction and availability from Portfolio for the homepage preview.", type: string, required: true, localized: true}
+  - name: workshop
+    label: Whombot
+    type: file
+    i18n: {scheme: fields}
+    path: src/contentdata/workshop.json
+    fields:
+      - {name: prompt, label: "Welcome panel contact prompt", type: text, required: true, description: "Edit the intro, availability and Selected work in Portfolio. Discord uses the English version."}
+      - {name: start, label: "Conversation button (up to 45 characters)", type: string, required: true}
+      - {name: portfolio, label: "Portfolio button", type: string, required: true}
+      - {name: logos, label: "Show small logos inside expanded entries", type: boolean}
+      - {name: question, localized: true, label: "Conversation question (up to 45 characters)", type: string, required: true}
+      - {name: hint, localized: true, label: "Question hint (up to 100 characters)", type: string, required: true}
+  - name: portfolio
+    label: Portfolio
+    type: file
+    i18n: {scheme: fields}
+    path: src/contentdata/profile.json
+    fields:
+      - {name: alias, label: "Display name", type: string, required: true}
+      - {name: intro, localized: true, label: "Introduction", type: text, required: true}
+      - {name: availability, localized: true, label: "Availability", type: string, required: true}
+      - {name: invitation, localized: true, label: "Project inquiry prompt", type: text, required: true}
+      - {name: contact, localized: true, label: "Contact", type: text, required: true}
+      - {name: email, label: "Public work email", type: string, required: true}
+      - {name: discord, label: "Discord user ID (digits only)", type: string}
+      - {name: discordInvite, label: "Workshop invite (https://discord.gg/...)", type: string}
+      - name: highlights
+        label: Selected work
+        type: object
+        list: true
+        fields:
+          - {name: id, label: "Group number", type: number, required: true}
+          - {name: logo, label: "Logo", type: image}
+          - {name: name, localized: true, label: "Name", type: string, required: true}
+          - {name: title, localized: true, label: "Title", type: string, required: true}
+          - {name: description, localized: true, label: "Summary", type: text, required: true}
+      - name: roles
+        label: Experience
+        type: object
+        list: true
+        fields:
+          - {name: name, label: "Organization", type: string, required: true}
+          - {name: title, localized: true, label: "Title", type: string, required: true}
+          - {name: dates, localized: true, label: "Dates", type: string, required: true}
+          - {name: platforms, label: "Platforms", type: string, list: true}
+          - name: references
+            label: Reference links
+            type: object
+            list: true
+            fields:
+              - {name: label, label: "Link text", type: string, required: true}
+              - {name: url, label: "Destination (https://)", type: string, required: true}
+              - {name: platform, label: "Link a platform tag (optional)", type: string, description: "Enter the matching platform, e.g. Discord or Jira, to link its tag in Selected work and Whombot. Leave blank for Experience only."}
+          - {name: category, localized: true, label: "Category", type: string, required: true}
+          - {name: description, localized: true, label: "Description", type: text, required: true}
+          - {name: feature, label: "Group number in Selected work (optional)", type: number}
+  - name: legal
+    label: Impressum and controller details
+    type: file
+    i18n: {scheme: fields}
+    path: src/contentdata/legal.json
+    fields:
+      - {name: name, label: "Legal name", type: string, required: true}
+      - {name: address, label: "Business address", type: text, required: true}
+      - {name: country, localized: true, label: "Country", type: string, required: true}
+      - {name: phone, label: "Business phone", type: string}
+      - {name: email, label: "Legal email", type: string, required: true}
+      - {name: vatId, label: "USt-IdNr. (if assigned)", type: string}
+      - {name: businessId, label: "W-IdNr. (if assigned)", type: string}
+      - {name: extra, localized: true, label: "Additional disclosures", type: text}
+  - name: privacy
+    label: Privacy notice
+    type: file
+    i18n: {scheme: fields}
+    path: src/contentdata/privacy.json
+    fields:
+      - name: sections
+        label: Sections
+        type: object
+        list: true
+        fields:
+          - {name: heading, localized: true, label: "Heading", type: string, required: true}
+          - {name: text, localized: true, label: "Body", type: text, required: true}
+          - {name: url, label: "Reference link (https)", type: string}
+          - {name: link, localized: true, label: "Link label", type: string}

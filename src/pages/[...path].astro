@@ -1,0 +1,145 @@
+---
+import '@fontsource-variable/dm-sans/wght.css'
+import '@fontsource-variable/source-serif-4/wght.css'
+import sansUrl from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url'
+import serifUrl from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url'
+import '../style.css'
+import Controls from '../Controls.astro'
+import Navigation from '../Navigation.astro'
+import Portfolio from '../Portfolio.astro'
+import Legal from '../Legal.astro'
+import { routes, type Page, type Language } from '../routes'
+import { preview, discordEmbed } from '../previews'
+
+export function getStaticPaths() {
+  return (Object.keys(routes) as Page[]).flatMap(page =>
+    (['en', 'de'] as const).map(lang => ({
+      params: { path: routes[page][lang].slice(1, -1) || undefined },
+      props: { page, lang }
+    }))
+  )
+}
+
+interface Props { page: Page; lang: Language }
+const { page, lang } = Astro.props
+const de = lang === 'de'
+const urls = routes[page]
+const home = page === 'home' ? '' : routes.home[lang]
+const { title, description, socialTitle, socialDescription, card, hash } = preview(page,lang)
+const image = new URL('/preview/'+hash+'.png', Astro.site)
+const alt = [card.alias, card.first, card.second, card.caption].filter(Boolean).join(' ')
+const embed = discordEmbed(page,lang,Astro.site!)
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(urls[lang], Astro.site)} />
+    <meta property="og:locale" content={de ? 'de_DE' : 'en_US'} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={alt} />
+    {embed && <script is:inline id="discord:component-embed" type="application/json" set:html={embed}></script>}
+    <link rel="canonical" href={new URL(urls[lang], Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(urls.en, Astro.site)} />
+    <link rel="alternate" hreflang="de" href={new URL(urls.de, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(urls.en, Astro.site)} />
+    <script is:inline>
+      try {
+        const mode = sessionStorage.getItem('theme')
+        if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode
+      } catch {}
+      const root = document.documentElement
+      // Land directly on a linked section after the translated hero has been sized.
+      if (['#about', '#experience', '#contact'].includes(location.hash)) {
+        root.dataset.landing = ''
+        window.addEventListener('load', async () => {
+          await document.fonts.ready
+          // Let ResizeObserver and browser scroll anchoring settle before positioning.
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+          const navigation = performance.getEntriesByType('navigation')[0]
+          if (navigation?.type === 'navigate') {
+            document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'})
+          }
+          delete root.dataset.landing
+        }, {once: true})
+      }
+      root.dataset.loading = ''
+      function reveal() {
+        if (!root.hasAttribute('data-loading')) return
+        root.dataset.enter = ''
+        delete root.dataset.loading
+        setTimeout(() => delete root.dataset.enter, 450)
+      }
+      // The browser animates both snapshots. Skip the first-load fade underneath.
+      window.addEventListener('pagereveal', event => {
+        if (!event.viewTransition) return
+        delete root.dataset.loading
+        delete root.dataset.enter
+      })
+      // Never leave content hidden if a font or module fails to load.
+      setTimeout(reveal, 650)
+      document.addEventListener('DOMContentLoaded', () => {
+        document.fonts.ready.then(() => requestAnimationFrame(reveal))
+      })
+      // Browsers without cross-document transitions can still fade ordinary internal clicks.
+      if (!('onpagereveal' in window)) {
+        let leaving
+        document.addEventListener('click', event => {
+          if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+              event.shiftKey || event.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+          const link = event.target.closest('a[href]')
+          if (!link || link.target || link.hasAttribute('download') ||
+              link.origin !== location.origin || link.pathname === location.pathname) return
+          event.preventDefault()
+          if (leaving) return
+          const opacity = getComputedStyle(document.body).opacity
+          delete root.dataset.enter
+          leaving = document.body.animate([{opacity},{opacity:0}], {duration:140, easing:'ease-in', fill:'forwards'})
+          leaving.onfinish = () => {
+            location.assign(link.href)
+            setTimeout(reset, 1200)
+          }
+        })
+        function reset() {
+          leaving?.cancel()
+          leaving = undefined
+        }
+        window.addEventListener('pageshow', reset)
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <Navigation {de} {home} />
+      <Controls de={de} alternate={de ? urls.en : urls.de} />
+    </header>
+    <main>
+      {page === 'home'
+        ? <Portfolio de={de} />
+        : <Legal de={de} privacy={page === 'privacy'} title={title} />}
+    </main>
+    <footer>
+      <a href={routes.imprint[lang]} aria-current={page === 'imprint' ? 'page' : undefined}>{de ? 'Impressum' : 'Legal notice'}</a>
+      <a href={routes.privacy[lang]} aria-current={page === 'privacy' ? 'page' : undefined}>{de ? 'Datenschutz' : 'Privacy'}</a>
+      <a class="jump" href="#">{de ? 'Nach oben' : 'Back to top'} <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>

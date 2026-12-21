@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whomsky-workshop",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "GUILD_ID": "1424506037985349746",
+    "WELCOME_ID": "1424507062485913715",
+    "OWNER_ID": "1004543821687832676"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "whomsky-workshop",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+---
+import Sun from '@tabler/icons/outline/sun.svg'
+import Moon from '@tabler/icons/outline/moon.svg'
+
+interface Props { de: boolean; alternate: string }
+const { de, alternate } = Astro.props
+const target = de ? 'en' : 'de'
+const label = de ? 'Switch to English' : 'Auf Deutsch wechseln'
+---
+<div class="controls">
+  <button type="button" class="theme" hidden
+    data-dark={de ? 'Dunklen Modus für diesen Tab wählen' : 'Use dark mode in this tab'}
+    data-light={de ? 'Hellen Modus für diesen Tab wählen' : 'Use light mode in this tab'}>
+    <Sun width="18" height="18" aria-hidden="true" />
+    <Moon width="18" height="18" aria-hidden="true" />
+  </button>
+  <a href={alternate} lang={target} hreflang={target} title={label} aria-label={label}>
+    <span class:list={{ active: !de }}>EN</span>
+    <span aria-hidden="true">|</span>
+    <span class:list={{ active: de }}>DE</span>
+  </a>
+</div>
+
+<script>
+  import { fade } from './motion'
+  const toggle = document.querySelector<HTMLButtonElement>('.theme')!
+  const root = document.documentElement
+  const system = matchMedia('(prefers-color-scheme: dark)')
+
+  function sync() {
+    const current = root.dataset.theme ?? (system.matches ? 'dark' : 'light')
+    const next = current === 'light' ? 'dark' : 'light'
+    toggle.dataset.next = next
+    toggle.title = toggle.dataset[next]!
+    toggle.setAttribute('aria-label', toggle.title)
+  }
+
+  sync()
+  toggle.hidden = false
+  system.addEventListener('change', sync)
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return
+    try {
+      const mode = sessionStorage.getItem('theme')
+      if (mode) root.dataset.theme = mode
+    } catch {}
+    sync()
+  })
+  toggle.addEventListener('click', () => {
+    const mode = toggle.dataset.next!
+    fade(() => {
+      root.dataset.theme = mode
+      try { sessionStorage.setItem('theme', mode) } catch {}
+      sync()
+    })
+  })
+</script>
+
+<style>
+  .controls { display: flex; margin-right: -8px; gap: 2px; }
+  button:not([hidden]), .controls a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .controls a {
+    width: auto;
+    grid-auto-flow: column;
+    gap: 6px;
+    padding: 0 8px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .controls a [aria-hidden] { opacity: .55; font-weight: 400; }
+  .controls a .active {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline 2px var(--green);
+    text-underline-offset: 4px;
+  }
+  .controls :is(a, button):hover { color: var(--ink); }
+  button :global(svg) { grid-area: 1 / 1; stroke-width: 1.7; }
+  [data-next="dark"] :global(svg:first-child),
+  [data-next="light"] :global(svg:last-child) { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    button :global(svg) { transition: opacity 140ms ease-in-out; }
+  }
+</style>

@@ -1,0 +1,413 @@
+{
+  "alias": "Whomsky",
+  "intro": {
+    "en": "I help people feel at home in the communities they love. I manage social media, moderate Discord servers and build tools to keep those spaces safe.",
+    "de": "Ich helfe Menschen, sich in ihrer Community zu Hause zu fühlen. Dafür betreue ich Social-Media-Kanäle, moderiere Discord-Server und entwickle Tools für mehr Sicherheit."
+  },
+  "availability": {
+    "en": "Available for work.",
+    "de": "Offen für Aufträge."
+  },
+  "invitation": {
+    "en": "Tell me a little about your community, what you need help with and when you’d like to start. A few lines are plenty.",
+    "de": "Erzähl mir kurz von deiner Community. Wobei brauchst du Unterstützung und wann soll es losgehen? Ein paar Sätze reichen."
+  },
+  "contact": {
+    "en": "Contracts and invoices are handled through my registered proprietorship based in Germany.",
+    "de": "Verträge und Rechnungen laufen über mein in Deutschland angemeldetes Einzelunternehmen."
+  },
+  "email": "hi@whomsky.com",
+  "discord": "1004543821687832676",
+  "discordInvite": "https://discord.gg/8tZ2j3B76b",
+  "highlights": [
+    {
+      "id": 1,
+      "logo": "/logos/mojang.svg",
+      "name": {
+        "en": "Mojang Studios",
+        "de": "Mojang Studios"
+      },
+      "title": {
+        "en": "Senior Community Moderator",
+        "de": "Senior Community Moderator"
+      },
+      "description": {
+        "en": "I helped keep players safe as Minecraft’s main Discord grew to 4M+ members and led the transition from Dyno to Sapphire as the server's main bot. I also triage Minecraft bug reports on Mojang's Jira.",
+        "de": "Als der Minecraft-Discord auf über 4 Mio. Mitglieder wuchs, setzte ich mich für die Sicherheit der Spieler ein und leitete den Bot-Wechsel von Dyno zu Sapphire. In Mojangs Jira prüfe und sortiere ich Fehlermeldungen zu Minecraft."
+      }
+    },
+    {
+      "id": 2,
+      "logo": "/logos/paradox.png",
+      "name": {
+        "en": "Paradox Interactive",
+        "de": "Paradox Interactive"
+      },
+      "title": {
+        "en": "Senior Community Moderator",
+        "de": "Senior Community Moderator"
+      },
+      "description": {
+        "en": "I moderate the Cities: Skylines Discord server and YouTube livestreams. I've also assisted with planning and implementing the large server rework for the release of Cities: Skylines II.",
+        "de": "Ich moderiere den Discord-Server von Cities: Skylines und den Livechat der YouTube-Streams. Zum Release von Cities: Skylines II habe ich den großen Serverumbau mitgeplant und bei der Umsetzung geholfen."
+      }
+    },
+    {
+      "id": 3,
+      "logo": "/logos/community-support.png",
+      "name": {
+        "en": "MC Community Support",
+        "de": "MC Community Support"
+      },
+      "title": {
+        "en": "Founding Member & Helper",
+        "de": "Gründungsmitglied & Helfer"
+      },
+      "description": {
+        "en": "I helped move our player-run support community from IRC to Discord. The server now has over 40,000 members who help each other with Minecraft.",
+        "de": "Ich habe den Umzug unserer Support-Community von IRC auf Discord mitorganisiert. Dort helfen heute über 40.000 Spieler einander bei Fragen zu Minecraft."
+      }
+    },
+    {
+      "id": 4,
+      "logo": "/logos/legoskylines.png",
+      "name": {
+        "en": "LEGO Skylines",
+        "de": "LEGO Skylines"
+      },
+      "title": {
+        "en": "Founder & Administrator",
+        "de": "Gründer & Administrator"
+      },
+      "description": {
+        "en": "I've co-founded the developer-supported Discord server for the upcoming city builder by Paradox Interactive: LEGO Skylines! We've already reached over 2000 members prior to the games' release.",
+        "de": "Für LEGO Skylines, das neue Aufbauspiel von Paradox Interactive, habe ich den Discord-Server mitgegründet. Das Entwicklerteam unterstützt uns. Schon vor dem Release sind wir über 2.000 Mitglieder."
+      }
+    }
+  ],
+  "roles": [
+    {
+      "name": "Mojang Studios",
+      "title": {
+        "en": "Senior Community Moderator",
+        "de": "Senior Community Moderator"
+      },
+      "dates": {
+        "en": "Dec 2019 to Feb 2026",
+        "de": "Dez. 2019 bis Feb. 2026"
+      },
+      "platforms": [
+        "Discord"
+      ],
+      "category": {
+        "en": "Community Moderation",
+        "de": "Community-Moderation"
+      },
+      "description": {
+        "en": "I moderated the official Discord servers across the Minecraft franchise. As the main server grew to over four million members, I focused on player safety, led the switch from Dyno to Sapphire and mentored new moderators.",
+        "de": "Ich habe die offiziellen Discord-Server der Minecraft-Reihe moderiert. Als der Hauptserver auf über vier Millionen Mitglieder wuchs, lag mein Fokus auf der Sicherheit der Spieler. Ich habe den Wechsel von Dyno zu Sapphire geleitet und neue Moderatoren bei ihren ersten Schritten begleitet."
+      },
+      "feature": 1,
+      "references": [
+        {
+          "label": "Minecraft Discord",
+          "url": "https://discord.gg/minecraft",
+          "platform": "Discord"
+        },
+        {
+          "label": "Minecraft",
+          "url": "https://www.minecraft.net/"
+        }
+      ]
+    },
+    {
+      "name": "Paradox Interactive",
+      "title": {
+        "en": "Senior Community Moderator",
+        "de": "Senior Community Moderator"
+      },
+      "dates": {
+        "en": "Since Aug 2023",
+        "de": "Seit Aug. 2023"
+      },
+      "platforms": [
+        "Discord",
+        "YouTube"
+      ],
+      "category": {
+        "en": "Community Moderation",
+        "de": "Community-Moderation"
+      },
+      "description": {
+        "en": "I moderate the official Cities: Skylines Discord and the live chat during the team’s YouTube streams. Ahead of Cities: Skylines II, I drafted the initial plan for reorganizing the Discord server and helped put it into practice.",
+        "de": "Ich moderiere den offiziellen Discord-Server von Cities: Skylines und den Livechat bei den YouTube-Streams des Teams. Vor der Veröffentlichung von Cities: Skylines II habe ich das erste Konzept für den Umbau des Discord-Servers entworfen und bei der Umsetzung geholfen."
+      },
+      "feature": 2,
+      "references": [
+        {
+          "label": "Cities: Skylines Discord",
+          "url": "https://discord.gg/citiesskylines",
+          "platform": "Discord"
+        },
+        {
+          "label": "Cities: Skylines YouTube",
+          "url": "https://www.youtube.com/@CitiesSkylines",
+          "platform": "YouTube"
+        },
+        {
+          "label": "Cities: Skylines",
+          "url": "https://www.paradoxinteractive.com/games/cities-skylines/about"
+        }
+      ]
+    },
+    {
+      "name": "Joe’s CnR",
+      "title": {
+        "en": "Founder & Developer",
+        "de": "Gründer & Entwickler"
+      },
+      "dates": {
+        "en": "Founded Jul 2026",
+        "de": "Gegründet im Juli 2026"
+      },
+      "platforms": [
+        "FiveM",
+        "Discord"
+      ],
+      "category": {
+        "en": "Community Leadership",
+        "de": "Aufbau & Leitung"
+      },
+      "description": {
+        "en": "I founded and developed Joe’s CnR on FiveM Enhanced. Rockstar Games featured the server, which reached over 7,000 registered accounts and over 50 concurrent players, making it one of the Top 3 servers on FiveM Enhanced overall.",
+        "de": "Ich habe Joe’s CnR auf FiveM Enhanced gegründet und entwickelt. Rockstar Games hat den Server hervorgehoben. Mit über 7.000 registrierten Konten und mehr als 50 Spielern gleichzeitig gehörte er zu den Top 3 auf FiveM Enhanced."
+      },
+      "references": [
+        {
+          "label": "Joe’s CnR Discord",
+          "url": "https://discord.gg/ejDq5UYA4a",
+          "platform": "Discord"
+        }
+      ]
+    },
+    {
+      "name": "LEGO Skylines",
+      "title": {
+        "en": "Founder & Administrator",
+        "de": "Gründer & Administrator"
+      },
+      "dates": {
+        "en": "Since Sep 2026",
+        "de": "Seit Sept. 2026"
+      },
+      "platforms": [
+        "Discord"
+      ],
+      "category": {
+        "en": "Community Leadership",
+        "de": "Aufbau & Leitung"
+      },
+      "description": {
+        "en": "I founded a developer-endorsed Discord community for Paradox Interactive’s upcoming city builder. More than 2,000 people have joined.",
+        "de": "Für das kommende Aufbauspiel von Paradox Interactive habe ich eine Discord-Community gegründet, die vom Entwicklerteam unterstützt wird. Mittlerweile sind über 2.000 Mitglieder dabei."
+      },
+      "references": [
+        {
+          "label": "LEGO Skylines Discord",
+          "url": "https://discord.gg/legoskylines",
+          "platform": "Discord"
+        }
+      ],
+      "feature": 4
+    },
+    {
+      "name": "Minecraft Community Support",
+      "title": {
+        "en": "Founding Member & Helper",
+        "de": "Gründungsmitglied & Helfer"
+      },
+      "dates": {
+        "en": "Since Mar 2020",
+        "de": "Seit März 2020"
+      },
+      "platforms": [
+        "Discord",
+        "IRC"
+      ],
+      "category": {
+        "en": "Community Leadership",
+        "de": "Aufbau & Leitung"
+      },
+      "description": {
+        "en": "I was one of the original helpers who planned and built the move from #minecrafthelp on IRC to Discord. The support server now has over 40,000 members.",
+        "de": "Im ursprünglichen Helferteam habe ich den Umzug aus dem IRC-Kanal #minecrafthelp auf Discord geplant und den neuen Server mit aufgebaut. Er hat heute über 40.000 Mitglieder."
+      },
+      "feature": 3,
+      "references": [
+        {
+          "label": "Minecraft Community Support",
+          "url": "https://discord.gg/58Sxm23",
+          "platform": "Discord"
+        },
+        {
+          "label": "MinecraftHopper",
+          "url": "https://minecrafthopper.net/"
+        }
+      ]
+    },
+    {
+      "name": "Mojang Bug Tracker",
+      "title": {
+        "en": "Helper",
+        "de": "Helfer"
+      },
+      "dates": {
+        "en": "Since Feb 2020",
+        "de": "Seit Feb. 2020"
+      },
+      "platforms": [
+        "Jira"
+      ],
+      "category": {
+        "en": "Support & QA",
+        "de": "Support & QA"
+      },
+      "description": {
+        "en": "I triage Minecraft bug reports, help players with their submissions and track issues on bugs.mojang.com.",
+        "de": "Auf bugs.mojang.com prüfe und sortiere ich Fehlermeldungen zu Minecraft, helfe Spielern beim Melden von Fehlern und verfolge die Bearbeitung in Jira."
+      },
+      "feature": 1,
+      "references": [
+        {
+          "label": "Mojang Bug Tracker",
+          "url": "https://bugs.mojang.com/",
+          "platform": "Jira"
+        }
+      ]
+    },
+    {
+      "name": "Green-bot",
+      "title": {
+        "en": "Moderation & Support",
+        "de": "Moderation & Support"
+      },
+      "dates": {
+        "en": "Mar 2025 to May 2025",
+        "de": "März 2025 bis Mai 2025"
+      },
+      "platforms": [
+        "Discord"
+      ],
+      "category": {
+        "en": "Support & QA",
+        "de": "Support & QA"
+      },
+      "description": {
+        "en": "I answered questions from people using Green-bot’s music and utility features and moderated its support community.",
+        "de": "Ich habe Fragen zu den Musikfunktionen und weiteren Features von Green-bot beantwortet und die Support-Community moderiert."
+      },
+      "references": [
+        {
+          "label": "Green-bot Support",
+          "url": "https://discord.gg/greenbot",
+          "platform": "Discord"
+        }
+      ]
+    },
+    {
+      "name": "Los Santos Cops and Robbers (LSCnR)",
+      "title": {
+        "en": "Manager",
+        "de": "Manager"
+      },
+      "dates": {
+        "en": "Jun 2023 to Jun 2026",
+        "de": "Juni 2023 bis Juni 2026"
+      },
+      "platforms": [
+        "FiveM",
+        "Discord"
+      ],
+      "category": {
+        "en": "Servers & Creators",
+        "de": "Server & Creator"
+      },
+      "description": {
+        "en": "I managed the staff team and oversaw day-to-day operations on Discord and in the FiveM server.",
+        "de": "Ich habe das Team geleitet und mich um den laufenden Betrieb auf Discord und auf dem FiveM-Server gekümmert."
+      },
+      "references": [
+        {
+          "label": "LSCnR",
+          "url": "https://lscnr.net/"
+        }
+      ]
+    },
+    {
+      "name": "Protect the President",
+      "title": {
+        "en": "Administrator",
+        "de": "Administrator"
+      },
+      "dates": {
+        "en": "Since Jun 2025",
+        "de": "Seit Juni 2025"
+      },
+      "platforms": [
+        "FiveM",
+        "Discord"
+      ],
+      "category": {
+        "en": "Servers & Creators",
+        "de": "Server & Creator"
+      },
+      "description": {
+        "en": "I handle administration and moderation both in-game and on Discord.",
+        "de": "Ich kümmere mich im Spiel und auf Discord um Moderation und Administration."
+      },
+      "references": [
+        {
+          "label": "Protect the President",
+          "url": "https://protectgaming.com/"
+        }
+      ]
+    },
+    {
+      "name": "NaaIhr ",
+      "title": {
+        "en": "Administrator",
+        "de": "Administrator"
+      },
+      "dates": {
+        "en": "Dec 2022 to Feb 2023",
+        "de": "Dez. 2022 bis Feb. 2023"
+      },
+      "platforms": [
+        "YouTube",
+        "Twitch",
+        "Discord",
+        "Minecraft"
+      ],
+      "category": {
+        "en": "Servers & Creators",
+        "de": "Server & Creator"
+      },
+      "description": {
+        "en": "I moderated livestreams, managed Discord, ran the Minecraft server and helped plan content until the creator stepped back.",
+        "de": "Ich habe Livestreams moderiert, den Discord-Server verwaltet, den Minecraft-Server betrieben und bei der Content-Planung geholfen, bis sich der Creator zurückgezogen hat."
+      },
+      "references": [
+        {
+          "label": "NaaIhr YouTube",
+          "url": "https://youtube.com/@NaaIhr",
+          "platform": "YouTube"
+        },
+        {
+          "label": "NaaIhr Twitch",
+          "url": "https://twitch.tv/NaaIhr",
+          "platform": "Twitch"
+        }
+      ]
+    }
+  ]
+}

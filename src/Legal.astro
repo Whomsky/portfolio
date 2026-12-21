@@ -1,0 +1,48 @@
+---
+import info from './contentdata/legal.json'
+import notice from './contentdata/privacy.json'
+
+interface Props { de: boolean; privacy: boolean; title: string }
+const { de, privacy, title } = Astro.props
+const heading = privacy
+  ? (de ? 'Verantwortlicher' : 'Data controller')
+  : (de ? 'Angaben gemäß § 5 DDG' : 'Provider under section 5 of the German Digital Services Act (DDG)')
+---
+<div class="legal">
+  <h1>{title}</h1>
+  <h2>{heading}</h2>
+  <address>
+    <strong>{info.name}</strong>
+    {!privacy && <div>{de ? 'Einzelunternehmer' : 'Sole proprietor'}</div>}
+    <div>{info.address}</div>
+    {info.country[de ? 'de' : 'en']}
+  </address>
+  <div id="contact-details">
+    <a href={'mailto:' + info.email}>{info.email}</a>
+    {info.phone && <a href={'tel:' + info.phone.replace(/\s/g, '')}>{info.phone}</a>}
+  </div>
+  {!privacy && (
+    <>
+      {info.vatId && <p>{de ? 'USt-IdNr.' : 'VAT ID'} {info.vatId}</p>}
+      {info.businessId && <p>{de ? 'W-IdNr.' : 'Business identification number'} {info.businessId}</p>}
+      <p>{info.extra?.[de ? 'de' : 'en']}</p>
+    </>
+  )}
+  {privacy && notice.sections.map(section => (
+    <section>
+      <h2>{section.heading[de ? 'de' : 'en']}</h2>
+      <p>{section.text[de ? 'de' : 'en']}</p>
+      {section.url?.startsWith('https://') &&
+        <a href={section.url}>{section.link?.[de ? 'de' : 'en']} ↗</a>}
+    </section>
+  ))}
+</div>
+<style>
+  .legal { padding: clamp(36px, 6vw, 64px) 0; max-width: 68ch; }
+  h1 { font-size: clamp(23px, 5.9vw, 43px); }
+  h2 { font-size: 25px; margin: 32px 0 12px; }
+  address { font-style: normal; }
+  address div, p { white-space: pre-line; }
+  #contact-details { margin: 18px 0; scroll-margin-top: 40px; }
+  a { display: block; width: fit-content; margin-top: 6px; text-decoration: underline var(--green); text-underline-offset: 4px; }
+</style>

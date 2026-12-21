@@ -1,0 +1,20 @@
+{
+  "name": "whomsky-workshop",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "tsc --noEmit",
+    "deploy": "npm run check && npm test && wrangler deploy --config wrangler.production.json --secrets-file .dev.vars",
+    "dev": "wrangler dev",
+    "register": "node --env-file-if-exists=.dev.vars scripts/register.mjs"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261216.0",
+    "typescript": "5.9",
+    "wrangler": "^4.176.0"
+  }
+}

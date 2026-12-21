@@ -1,0 +1,50 @@
+{
+  "home": {
+    "title": {
+      "en": "Whomsky",
+      "de": "Whomsky"
+    },
+    "description": {
+      "en": "I’m a freelance community manager based in Germany. I manage social media, moderate Discord servers and build tools to keep communities safe.",
+      "de": "Ich bin selbstständiger Community-Manager in Deutschland. Ich betreue Social-Media-Kanäle, moderiere Discord-Server und entwickle Tools für sichere Communities."
+    },
+    "headline": {
+      "en": "Community management",
+      "de": "Community-Management"
+    },
+    "subline": {
+      "en": "& moderation",
+      "de": "& Moderation"
+    }
+  },
+  "imprint": {
+    "title": {
+      "en": "Legal notice",
+      "de": "Impressum"
+    },
+    "description": {
+      "en": "Business details and legal contact information for Whomsky.",
+      "de": "Anbieterangaben und rechtliche Kontaktinformationen für Whomsky."
+    }
+  },
+  "privacy": {
+    "title": {
+      "en": "Privacy notice",
+      "de": "Datenschutzerklärung"
+    },
+    "description": {
+      "en": "How I handle your data when you visit my website or contact me by email or on Discord.",
+      "de": "Wie ich deine Daten beim Besuch meiner Website und bei Kontakt per E-Mail oder Discord verarbeite."
+    }
+  },
+  "discord": {
+    "portfolio": {
+      "en": "View portfolio",
+      "de": "Portfolio ansehen"
+    },
+    "contact": {
+      "en": "Get in touch",
+      "de": "Schreib mir"
+    }
+  }
+}
