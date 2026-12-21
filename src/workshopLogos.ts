@@ -11,7 +11,7 @@ if (settings.logos) for (const {logo} of profile.highlights) {
   let bytes = readFileSync('public' + logo)
   // Match the tile behind the transparent Community Support mark on the site.
   if (logo === '/logos/community-support.png') {
-    bytes = await sharp(bytes).flatten({background:'#f4f2e9'}).png().toBuffer()
+    bytes = await sharp(bytes).flatten({background:'#848886'}).png().toBuffer()
   }
   logos.set(logo, {hash: createHash('sha256').update(bytes).digest('hex').slice(0,16), bytes})
 }

@@ -33,7 +33,7 @@ const heading = privacy
       <h2>{section.heading[de ? 'de' : 'en']}</h2>
       <p>{section.text[de ? 'de' : 'en']}</p>
       {section.url?.startsWith('https://') &&
-        <a href={section.url}>{section.link?.[de ? 'de' : 'en']} ↗</a>}
+        <a href={section.url}><span class="link-label">{section.link?.[de ? 'de' : 'en']}</span>&nbsp;<span aria-hidden="true">↗</span></a>}
     </section>
   ))}
 </div>
@@ -44,5 +44,5 @@ const heading = privacy
   address { font-style: normal; }
   address div, p { white-space: pre-line; }
   #contact-details { margin: 18px 0; scroll-margin-top: 40px; }
-  a { display: block; width: fit-content; margin-top: 6px; text-decoration: underline var(--green); text-underline-offset: 4px; }
+  a { display: block; width: fit-content; margin-top: 6px; }
 </style>

@@ -65,7 +65,7 @@
       },
       "description": {
         "en": "I helped move our player-run support community from IRC to Discord. The server now has over 40,000 members who help each other with Minecraft.",
-        "de": "Ich habe den Umzug unserer Support-Community von IRC auf Discord mitorganisiert. Dort helfen heute über 40.000 Spieler einander bei Fragen zu Minecraft."
+        "de": "Ich habe den Umzug unserer Support-Community von IRC auf Discord mitorganisiert. Heute helfen sich dort über 40.000 Mitglieder gegenseitig bei Fragen zu Minecraft."
       }
     },
     {
@@ -80,7 +80,7 @@
         "de": "Gründer & Administrator"
       },
       "description": {
-        "en": "I've co-founded the developer-supported Discord server for the upcoming city builder by Paradox Interactive: LEGO Skylines! We've already reached over 2000 members prior to the games' release.",
+        "en": "I've co-founded the developer-supported Discord server for the upcoming city builder by Paradox Interactive: LEGO Skylines! We've already reached over 2,000 members prior to the games' release.",
         "de": "Für LEGO Skylines, das neue Aufbauspiel von Paradox Interactive, habe ich den Discord-Server mitgegründet. Das Entwicklerteam unterstützt uns. Schon vor dem Release sind wir über 2.000 Mitglieder."
       }
     }
@@ -88,6 +88,10 @@
   "roles": [
     {
       "name": "Mojang Studios",
+      "resume": {
+        "en": "Kept players safe as Minecraft’s main Discord grew to 4M+ members. Led the move from Dyno to Sapphire and mentored new moderators.",
+        "de": "Spielerschutz auf dem Minecraft-Discord mit über 4 Mio. Mitgliedern. Wechsel von Dyno zu Sapphire geleitet und neue Moderatoren eingearbeitet."
+      },
       "title": {
         "en": "Senior Community Moderator",
         "de": "Senior Community Moderator"
@@ -113,15 +117,15 @@
           "label": "Minecraft Discord",
           "url": "https://discord.gg/minecraft",
           "platform": "Discord"
-        },
-        {
-          "label": "Minecraft",
-          "url": "https://www.minecraft.net/"
         }
       ]
     },
     {
       "name": "Paradox Interactive",
+      "resume": {
+        "en": "Moderate the Cities: Skylines Discord and YouTube live chat. Planned and helped implement the server redesign for Cities: Skylines II.",
+        "de": "Moderation auf Discord und im YouTube-Livechat von Cities: Skylines. Den Serverumbau für Cities: Skylines II konzipiert und mit umgesetzt."
+      },
       "title": {
         "en": "Senior Community Moderator",
         "de": "Senior Community Moderator"
@@ -153,15 +157,15 @@
           "label": "Cities: Skylines YouTube",
           "url": "https://www.youtube.com/@CitiesSkylines",
           "platform": "YouTube"
-        },
-        {
-          "label": "Cities: Skylines",
-          "url": "https://www.paradoxinteractive.com/games/cities-skylines/about"
         }
       ]
     },
     {
-      "name": "Joe’s CnR",
+      "name": "Joe’s Cops and Robbers",
+      "resume": {
+        "en": "Built a FiveM Enhanced server featured by Rockstar Games. It reached 7,000+ registered accounts and over 50 concurrent players.",
+        "de": "Server auf FiveM Enhanced entwickelt, von Rockstar Games vorgestellt. Über 7.000 registrierte Konten und mehr als 50 Spieler gleichzeitig."
+      },
       "title": {
         "en": "Founder & Developer",
         "de": "Gründer & Entwickler"
@@ -172,7 +176,8 @@
       },
       "platforms": [
         "FiveM",
-        "Discord"
+        "Discord",
+        "Web"
       ],
       "category": {
         "en": "Community Leadership",
@@ -192,6 +197,10 @@
     },
     {
       "name": "LEGO Skylines",
+      "resume": {
+        "en": "Co-founded a developer-backed Discord community for Paradox Interactive’s city builder. Over 2,000 members joined before release.",
+        "de": "Discord-Community für das Aufbauspiel von Paradox Interactive mitgegründet. Vom Entwicklerteam unterstützt, über 2.000 Mitglieder vor dem Release."
+      },
       "title": {
         "en": "Founder & Administrator",
         "de": "Gründer & Administrator"
@@ -222,6 +231,10 @@
     },
     {
       "name": "Minecraft Community Support",
+      "resume": {
+        "en": "Helped move player support from IRC to Discord, now home to 40,000+ members. I also maintain help articles on Minecraft Hopper.",
+        "de": "Umzug von IRC auf Discord mitorganisiert, heute über 40.000 Mitglieder. Mitarbeit an den Hilfeartikeln auf Minecraft Hopper."
+      },
       "title": {
         "en": "Founding Member & Helper",
         "de": "Gründungsmitglied & Helfer"
@@ -239,24 +252,29 @@
         "de": "Aufbau & Leitung"
       },
       "description": {
-        "en": "I was one of the original helpers who planned and built the move from #minecrafthelp on IRC to Discord. The support server now has over 40,000 members.",
-        "de": "Im ursprünglichen Helferteam habe ich den Umzug aus dem IRC-Kanal #minecrafthelp auf Discord geplant und den neuen Server mit aufgebaut. Er hat heute über 40.000 Mitglieder."
+        "en": "As one of the original helpers, I helped plan the move from #minecrafthelp on IRC to Discord and set up the support server. It now has over 40,000 members. I also help keep the articles on Minecraft Hopper up to date.",
+        "de": "Im ursprünglichen Helferteam habe ich den Umzug aus dem IRC-Kanal #minecrafthelp auf Discord mitgeplant und den Support-Server mit aufgebaut. Er hat heute über 40.000 Mitglieder. Außerdem helfe ich dabei, die Artikel auf Minecraft Hopper aktuell zu halten."
       },
       "feature": 3,
       "references": [
         {
-          "label": "Minecraft Community Support",
+          "label": "Community Support Discord",
           "url": "https://discord.gg/58Sxm23",
           "platform": "Discord"
         },
         {
-          "label": "MinecraftHopper",
-          "url": "https://minecrafthopper.net/"
+          "label": "Minecraft Hopper",
+          "url": "https://hopper.minecraft.net",
+          "platform": "Web"
         }
       ]
     },
     {
       "name": "Mojang Bug Tracker",
+      "resume": {
+        "en": "Triage Minecraft bug reports, help players submit issues and track them in Jira.",
+        "de": "Minecraft-Fehlermeldungen in Jira prüfen, Spieler beim Melden unterstützen und die Bearbeitung verfolgen."
+      },
       "title": {
         "en": "Helper",
         "de": "Helfer"
@@ -287,6 +305,10 @@
     },
     {
       "name": "Green-bot",
+      "resume": {
+        "en": "Helped users with music features and moderated the support server.",
+        "de": "Fragen zu den Musikfunktionen des Bots beantwortet und den Support-Server moderiert."
+      },
       "title": {
         "en": "Moderation & Support",
         "de": "Moderation & Support"
@@ -315,10 +337,14 @@
       ]
     },
     {
-      "name": "Los Santos Cops and Robbers (LSCnR)",
+      "name": "Los Santos Cops and Robbers",
+      "resume": {
+        "en": "Led the team and ran Discord and FiveM operations. Created the branding, marketing materials and announcements.",
+        "de": "Team geleitet und den Betrieb auf Discord und FiveM betreut. Markenauftritt gestaltet, Werbematerial und Ankündigungen erstellt."
+      },
       "title": {
-        "en": "Manager",
-        "de": "Manager"
+        "en": "Community Manager",
+        "de": "Community Manager"
       },
       "dates": {
         "en": "Jun 2023 to Jun 2026",
@@ -326,25 +352,31 @@
       },
       "platforms": [
         "FiveM",
-        "Discord"
+        "Discord",
+        "Mastodon"
       ],
       "category": {
         "en": "Servers & Creators",
         "de": "Server & Creator"
       },
       "description": {
-        "en": "I managed the staff team and oversaw day-to-day operations on Discord and in the FiveM server.",
-        "de": "Ich habe das Team geleitet und mich um den laufenden Betrieb auf Discord und auf dem FiveM-Server gekümmert."
+        "en": "I led the team and oversaw daily operations on Discord and the FiveM server. I also designed the server’s logo and visual identity, posted announcements on Discord and Mastodon, and helped write copy for the project.",
+        "de": "Ich habe das Team geleitet und den laufenden Betrieb auf Discord und dem FiveM-Server betreut. Außerdem habe ich das Logo und den Markenauftritt gestaltet, Ankündigungen auf Discord und Mastodon veröffentlicht und an weiteren Texten für das Projekt mitgeschrieben."
       },
       "references": [
         {
-          "label": "LSCnR",
-          "url": "https://lscnr.net/"
+          "label": "Website",
+          "url": "https://lscnr.net/",
+          "platform": "Web"
         }
       ]
     },
     {
       "name": "Protect the President",
+      "resume": {
+        "en": "Administer and moderate the FiveM server and its Discord community.",
+        "de": "Administration und Moderation im Spiel und auf Discord."
+      },
       "title": {
         "en": "Administrator",
         "de": "Administrator"
@@ -374,6 +406,10 @@
     },
     {
       "name": "NaaIhr ",
+      "resume": {
+        "en": "Moderated live chat, ran the Discord and Minecraft servers and helped plan content.",
+        "de": "Livechats moderiert, Discord- und Minecraft-Server verwaltet und bei der Content-Planung geholfen."
+      },
       "title": {
         "en": "Administrator",
         "de": "Administrator"

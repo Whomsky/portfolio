@@ -4,6 +4,7 @@ import '@fontsource-variable/source-serif-4/wght.css'
 import sansUrl from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url'
 import serifUrl from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url'
 import '../style.css'
+import GitHub from '@tabler/icons/filled/brand-github.svg'
 import Controls from '../Controls.astro'
 import Navigation from '../Navigation.astro'
 import Portfolio from '../Portfolio.astro'
@@ -137,9 +138,11 @@ const embed = discordEmbed(page,lang,Astro.site!)
         : <Legal de={de} privacy={page === 'privacy'} title={title} />}
     </main>
     <footer>
-      <a href={routes.imprint[lang]} aria-current={page === 'imprint' ? 'page' : undefined}>{de ? 'Impressum' : 'Legal notice'}</a>
+      <a href={routes.imprint[lang]} aria-current={page === 'imprint' ? 'page' : undefined}>{de ? 'Impressum' : 'Legal'}</a>
       <a href={routes.privacy[lang]} aria-current={page === 'privacy' ? 'page' : undefined}>{de ? 'Datenschutz' : 'Privacy'}</a>
-      <a class="jump" href="#">{de ? 'Nach oben' : 'Back to top'} <span aria-hidden="true">↑</span></a>
+      <a class="github" href="https://github.com/whomsky" aria-label={de ? 'Whomsky auf GitHub' : 'Whomsky on GitHub'}>
+        <GitHub width="20" height="20" aria-hidden="true" />
+      </a>
     </footer>
   </body>
 </html>

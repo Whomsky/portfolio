@@ -1,12 +1,27 @@
 ---
 import Platforms from './Platforms.astro'
 import Contact from './Contact.astro'
+import Resume from './Resume.astro'
+import Download from '@tabler/icons/outline/download.svg'
 import p from './contentdata/profile.json'
-import { platformsFor, linksFor, referencesFor } from './platforms'
+import { linksFor, referencesFor, rolePlatforms } from './platforms'
 
 interface Props { de: boolean }
 const { de } = Astro.props
 const groups = Object.groupBy(p.roles, role => role.category[de ? 'de' : 'en'])
+
+// Use the first month and year in the English date label for both languages.
+// Keep category order and the separate Selected work list under CMS control.
+const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+function startMonth(role: typeof p.roles[number]) {
+  const date = role.dates.en.toLowerCase().match(/\b([a-z]{3})[a-z]*\.?\s+(\d{4})\b/)
+  if (!date) return 0
+  const month = months.indexOf(date[1])
+  return month < 0 ? 0 : Number(date[2]) * 12 + month
+}
+for (const roles of Object.values(groups)) {
+  roles?.sort((a, b) => startMonth(b) - startMonth(a))
+}
 ---
 <div class="opening" id="about" role="region" aria-label={de ? 'Über mich' : 'About'}>
   <section class="intro">
@@ -14,7 +29,7 @@ const groups = Object.groupBy(p.roles, role => role.category[de ? 'de' : 'en'])
     <p>{p.intro[de ? 'de' : 'en']}</p>
     <div class="availability">
       {p.availability[de ? 'de' : 'en']}
-      <a class="jump" href="#contact">{de ? 'Schreib mir' : 'Get in touch'} <span aria-hidden="true">↓</span></a>
+      <a class="jump" href="#contact"><span class="link-label">{de ? 'Schreib mir' : 'Get in touch'}</span> <span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -35,37 +50,47 @@ const groups = Object.groupBy(p.roles, role => role.category[de ? 'de' : 'en'])
         <div class="work-copy" id={'work-' + index}>
           <div class="work-body">
             <div class="role">{item.title[de ? 'de' : 'en']}</div>
+            <div class="work-links">
+              {linksFor(item.id).map(link => (
+                <a href={link.url} aria-label={link.platform + ' · ' + link.label}><span class="link-label">{link.platform}</span>&nbsp;<span aria-hidden="true">↗</span></a>
+              ))}
+            </div>
             <p>{item.description[de ? 'de' : 'en']}</p>
-            <Platforms de={de} names={platformsFor(item.id)} links={linksFor(item.id)} />
           </div>
         </div>
       </article>
     ))}
   </section>
   <div class="continue">
-    <a class="jump" href="#experience">{de ? 'Alle Projekte' : 'All experience'} <span aria-hidden="true">↓</span></a>
+    <a class="jump" href="#experience"><span class="link-label">{de ? 'Alle Projekte' : 'All experience'}</span> <span aria-hidden="true">↓</span></a>
   </div>
 </div>
 
 <section id="experience">
-  <h2>{de ? 'Erfahrung' : 'Experience'}</h2>
+  <div class="experience-title">
+    <h2>{de ? 'Erfahrung' : 'Experience'}</h2>
+    <a href={de ? '/Whomsky-DE.pdf' : '/Whomsky-EN.pdf'} download
+      aria-label={de ? 'Lebenslauf als PDF herunterladen' : 'Download résumé as PDF'}>
+      <Download width="17" height="17" aria-hidden="true" /><span class="link-label">PDF</span>
+    </a>
+  </div>
   {Object.entries(groups).map(([category, roles]) => (
     <div class="group">
       <h3>{category}</h3>
       {roles?.map(role => (
-        <details>
+        <details name="experience">
           <summary>
             <div>
               <strong>{role.name}</strong>
               <div class="role">{role.title[de ? 'de' : 'en']}</div>
             </div>
-            <Platforms de={de} names={role.platforms} />
+            <Platforms de={de} names={rolePlatforms(role)} />
             <small>{role.dates[de ? 'de' : 'en']}</small>
           </summary>
           <div class="description">
             <p>{role.description[de ? 'de' : 'en']}</p>
             {referencesFor(role).map(link => (
-              <a href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>
+              <a href={link.url}><span class="link-label">{link.label}</span>&nbsp;<span aria-hidden="true">↗</span></a>
             ))}
           </div>
         </details>
@@ -75,20 +100,54 @@ const groups = Object.groupBy(p.roles, role => role.category[de ? 'de' : 'en'])
 </section>
 
 <Contact de={de} />
+<Resume de={de} groups={groups} />
 
 <script>
   const opening = document.querySelector<HTMLElement>('.opening')!
   const intro = opening.querySelector<HTMLElement>('.intro')!
   const identities = opening.querySelectorAll<HTMLElement>('.identity')
-  const buttons = opening.querySelectorAll('article button')
+  const header = document.querySelector('header')!
+  const buttons = opening.querySelectorAll<HTMLButtonElement>('article button')
   buttons.forEach(button => button.addEventListener('click', () => {
+    const previous = opening.querySelector<HTMLButtonElement>('article button[aria-expanded="true"]')
+    previous?.setAttribute('aria-expanded', 'false')
+    if (previous === button) return
+
     button.closest('article')!.dataset.toggled = ''
-    button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'))
+    button.setAttribute('aria-expanded', 'true')
+
+    // Keep the new title visible while the preceding description folds away.
+    if (!previous || !(previous.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING)) return
+    const copy = document.getElementById(previous.getAttribute('aria-controls')!)!
+    const closing = new ResizeObserver(() => {
+      if (!button.offsetWidth || button.getAttribute('aria-expanded') !== 'true') return closing.disconnect()
+      const offset = button.getBoundingClientRect().top - header.offsetHeight - 8
+      if (offset < -1) window.scrollBy({top: offset, behavior: 'instant'})
+      if (!copy.offsetHeight) closing.disconnect()
+    })
+    closing.observe(copy)
   }))
+
+  const experience = document.getElementById('experience')!
+  // A collapsing row above the new one can pull its title behind the sticky header.
+  experience.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return
+    const summary = event.target.closest('summary')
+    const previous = experience.querySelector<HTMLDetailsElement>('details[open]')
+    if (!summary || !previous || previous.contains(summary) ||
+        !(previous.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING)) return
+
+    const closing = new ResizeObserver(() => {
+      if (previous.open || !summary.closest('details[open]')) return closing.disconnect()
+      const offset = summary.getBoundingClientRect().top - header.offsetHeight - 8
+      if (offset < -1) window.scrollBy({top: offset, behavior: 'instant'})
+      if (previous.clientHeight <= previous.querySelector('summary')!.offsetHeight) closing.disconnect()
+    })
+    closing.observe(previous)
+  })
 
   // Measure the actual translated copy. Keep the most spacious layout that fits.
   // Observe the viewport and header, not the changing height of the articles.
-  const header = document.querySelector('header')!
   const viewport = document.createElement('div')
   viewport.style.cssText = 'position:fixed;inset:0;height:100svh;visibility:hidden;pointer-events:none'
   document.body.append(viewport)
@@ -104,9 +163,17 @@ const groups = Object.groupBy(p.roles, role => role.category[de ? 'de' : 'en'])
     // Reserve the collapsed spacing so expanding a row doesn't pull its trigger up.
     if (buttons[0]?.getClientRects().length) {
       const introHeight = intro.getBoundingClientRect().height
-      const heights = Array.from(identities, identity => identity.getBoundingClientRect().height)
+      const sizes = Array.from(identities, identity => {
+        const row = identity.getBoundingClientRect()
+        const title = identity.querySelector('h3')!.parentElement!.getBoundingClientRect()
+        return {height: row.height, spaceBelow: row.bottom - title.bottom}
+      })
       opening.style.setProperty('--intro-height', introHeight + 'px')
-      identities.forEach((identity, i) => identity.style.setProperty('--closed-height', heights[i] + 'px'))
+      identities.forEach((identity, i) => {
+        const article = identity.closest('article')!
+        article.style.setProperty('--closed-height', sizes[i].height + 'px')
+        article.style.setProperty('--space-below', sizes[i].spaceBelow + 'px')
+      })
     }
     delete opening.dataset.measuring
   }

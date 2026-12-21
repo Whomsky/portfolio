@@ -91,7 +91,7 @@ content:
         fields:
           - {name: name, label: "Organization", type: string, required: true}
           - {name: title, localized: true, label: "Title", type: string, required: true}
-          - {name: dates, localized: true, label: "Dates", type: string, required: true}
+          - {name: dates, localized: true, label: "Dates", type: string, required: true, description: "The first month and year in English (e.g. Sep 2026) determine the order within each category in both languages."}
           - {name: platforms, label: "Platforms", type: string, list: true}
           - name: references
             label: Reference links
@@ -100,9 +100,10 @@ content:
             fields:
               - {name: label, label: "Link text", type: string, required: true}
               - {name: url, label: "Destination (https://)", type: string, required: true}
-              - {name: platform, label: "Link a platform tag (optional)", type: string, description: "Enter the matching platform, e.g. Discord or Jira, to link its tag in Selected work and Whombot. Leave blank for Experience only."}
+              - {name: platform, label: "Platform (optional)", type: string, description: "Use Discord, YouTube, Jira, Web or another short name. This adds a platform tag and labels the link in Selected work and Whombot for featured roles. Leave blank for an Experience-only link."}
           - {name: category, localized: true, label: "Category", type: string, required: true}
           - {name: description, localized: true, label: "Description", type: text, required: true}
+          - {name: resume, localized: true, label: "Résumé summary (optional)", type: text, description: "Used in the PDF and print view. Aim for two short lines. Leave blank to use the full description."}
           - {name: feature, label: "Group number in Selected work (optional)", type: number}
   - name: legal
     label: Impressum and controller details
