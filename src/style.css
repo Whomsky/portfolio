@@ -9,9 +9,11 @@
   --muted: light-dark(#515c56, #b7bfb9);
   --line: light-dark(#dadcd3, #383f3b);
   --wash: light-dark(#eeefe8, #2a302c);
+  --icon-stroke: 2;
   --nav-height: clamp(56px, 7.5svh, 84px);
   scroll-padding-top: var(--nav-height);
 }
+.icons-tabler-outline { stroke-width: var(--icon-stroke); }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 /* A trace of transparency keeps WebKit from darkening the highlight in dark mode. */
@@ -72,7 +74,7 @@ header nav a:hover { text-decoration: underline var(--green); text-underline-off
   text-decoration: underline 1px transparent;
   text-underline-offset: 4px;
 }
-:is(.availability, .channels, .legal) .link-label, #contact-details a,
+:is(.intro, .channels, .legal) .link-label, #contact-details a,
 a:is(:hover, :focus-visible) .link-label,
 footer a:not(.github):is(:hover, :focus-visible, [aria-current]) {
   text-decoration-color: var(--green);
@@ -99,15 +101,7 @@ p { color: var(--muted); max-width: 66ch; }
   padding: 20px 0;
 }
 .intro p { margin-top: 16px; max-width: 58ch; font-size: 20px; letter-spacing: -.015em; text-wrap: balance; }
-.availability {
-  display: flex;
-  align-items: baseline;
-  gap: 8px 18px;
-  flex-wrap: wrap;
-  color: var(--muted);
-  margin-top: 12px;
-}
-.availability a { color: var(--ink); font-size: inherit; }
+.intro .jump { align-self: flex-start; margin-top: 12px; font-size: inherit; }
 .selected { flex: 2 0 auto; }
 .selected h2 { padding-bottom: clamp(10px, 1.5svh, 18px); }
 .continue { gap: 20px; padding: 0 0 clamp(10px, 2svh, 30px); }
@@ -153,7 +147,6 @@ article {
   font-size: 13px;
   font-weight: 500;
 }
-.tags svg { stroke-width: 1.7; }
 .work-links [aria-hidden], .description a [aria-hidden] { color: var(--muted); }
 section[id] { padding: 52px 0; border-top: 1px solid var(--line); }
 #experience { border-top: 0; }
@@ -193,7 +186,7 @@ summary::before, summary::after {
   grid-row: 1;
   justify-self: center;
   width: 12px;
-  height: 1.5px;
+  height: 2px;
   background: currentColor;
 }
 summary::after { transform: rotate(90deg); }
@@ -226,7 +219,7 @@ footer .github { display: grid; padding: 6px; margin: -6px -6px -6px auto; }
 @media (min-width: 701px) and (max-height: 880px) {
   h1 { font-size: 40px; }
   .intro p { font-size: 18px; margin-top: 9px; line-height: 1.5; }
-  .intro .availability { font-size: 15px; margin-top: 6px; }
+  .intro .jump { font-size: 15px; margin-top: 6px; }
   .selected h2 { font-size: 30px; }
   article { padding-block: 10px; }
   article p { font-size: 15px; line-height: 1.5; }
@@ -271,7 +264,7 @@ footer .github { display: grid; padding: 6px; margin: -6px -6px -6px auto; }
   .intro { padding: 14px 0; }
   h1 { font-size: clamp(30px, 4vw, 40px); }
   .intro p { font-size: 18px; line-height: 1.45; margin-top: 8px; max-width: 70ch; }
-  .availability { font-size: 15px; margin-top: 6px; }
+  .intro .jump { font-size: 15px; margin-top: 6px; }
   h2 { font-size: 28px; padding-bottom: 8px; }
   article { padding-block: 10px; }
   article p { font-size: 15px; line-height: 1.45; }
@@ -304,7 +297,7 @@ footer .github { display: grid; padding: 6px; margin: -6px -6px -6px auto; }
   .identity button::before { content: ''; position: absolute; inset: -6px 0; }
   .identity::after, .identity button::after {
     content: ''; position: absolute; right: 3px; top: 50%;
-    width: 12px; height: 1.5px; background: currentColor;
+    width: 12px; height: 2px; background: currentColor;
     transform: translateY(-50%); pointer-events: none;
   }
   .identity button[aria-expanded="false"]::after { transform: translateY(-50%) rotate(90deg); }
@@ -331,7 +324,7 @@ footer .github { display: grid; padding: 6px; margin: -6px -6px -6px auto; }
 .opening:is([data-fit="short"],[data-fit="minimal"]) {
   .intro { padding: 9px 0; }
   .intro p { font-size: 16px; margin-top: 5px; line-height: 1.35; }
-  .availability { margin-top: 4px; font-size: 14px; }
+  .intro .jump { margin-top: 4px; font-size: 14px; }
   h1 { font-size: 28px; }
   h2 { font-size: 24px; padding-bottom: 5px; }
   article { padding-block: 8px; }
@@ -347,7 +340,6 @@ footer .github { display: grid; padding: 6px; margin: -6px -6px -6px auto; }
   .work-body > .role { display: block; padding-top: 6px; font-weight: 600; }
   .work-links { margin-left: 0; }
   .intro p { font-size: 15px; text-wrap: initial; }
-  .availability { gap: 2px 10px; }
   .continue a { padding: 6px 0; }
 }
 @media (max-height: 600px) {

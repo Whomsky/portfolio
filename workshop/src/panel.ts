@@ -5,7 +5,7 @@ type Settings = {
   question: string, questionDe: string, hint: string, hintDe: string
 }
 type Feed = {
-  alias: string, intro: string, availability: string, settings: Settings,
+  alias: string, intro: string, settings: Settings,
   highlights: {
     name:string, title:string, description:string, platforms:string[], logo?:string,
     links?: {platform:string, url:string}[]
@@ -19,10 +19,10 @@ function field(value:string, limit:number, label:string) {
 }
 
 export function renderPanel(data:Feed) {
-  const {alias, intro, availability, highlights, settings:s} = data
+  const {alias, intro, highlights, settings:s} = data
   for (const key of ['start','question','questionDe','hint','hintDe','portfolio'] as const)
     field(s[key], key.startsWith('hint') ? 100 : key === 'portfolio' ? 80 : 45, key)
-  const header = '## Hey, I’m ' + alias + '.\n' + intro + ' ' + availability
+  const header = '## Hey, I’m ' + alias + '.\n' + intro
   const contact = s.prompt
   const notices = '-# [Legal notice](' + site + 'impressum/) · [Privacy notice](' + site + 'privacy/)'
   const heading = '### Selected work'

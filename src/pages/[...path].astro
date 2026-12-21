@@ -28,7 +28,7 @@ const urls = routes[page]
 const home = page === 'home' ? '' : routes.home[lang]
 const { title, description, socialTitle, socialDescription, card, hash } = preview(page,lang)
 const image = new URL('/preview/'+hash+'.png', Astro.site)
-const alt = [card.alias, card.first, card.second, card.caption].filter(Boolean).join(' ')
+const alt = [card.alias, card.first, card.second].filter(Boolean).join(' ')
 const embed = discordEmbed(page,lang,Astro.site!)
 ---
 <!doctype html>

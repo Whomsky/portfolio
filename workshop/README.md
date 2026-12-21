@@ -4,7 +4,7 @@ This Worker is separate from the public Astro site. It accepts signed Discord in
 
 ## Updating the welcome panel
 
-In Pages CMS, edit **Portfolio** for the public name, introduction, availability and English Selected work entries. Their order controls the first ten rows in Discord. Match group numbers under Experience to share platform labels. Keep names and titles within 100 characters and the total panel text within 4,000. The site build checks these limits.
+In Pages CMS, edit **Portfolio** for the public name, introduction and English Selected work entries. Their order controls the first ten rows in Discord. Match group numbers under Experience to share platform labels. Keep names and titles within 100 characters and the total panel text within 4,000. The site build checks these limits.
 
 Use **Whombot** for the contact prompt, button labels, logo visibility and English and German form questions and hints. All these fields are public. Keep credentials out of the editor.
 

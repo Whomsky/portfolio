@@ -21,7 +21,7 @@ test('signed interactions in workerd with local D1 and simulated Discord', async
   let serial = 1300000000000000000n
   let broken = ''
   const configCopy = JSON.parse(readFileSync('../src/contentdata/workshop.json','utf8'))
-  const feed = {alias:'Whomsky', intro:'Hello', availability:'Available', email:'hi@whomsky.com',
+  const feed = {alias:'Whomsky', intro:'Hello', email:'hi@whomsky.com',
     settings:{...configCopy,question:configCopy.question.en,hint:configCopy.hint.en,hintDe:configCopy.hint.de,questionDe:'Deine Frage?'},
     highlights:[{name:'Studio', title:'Moderator', description:'My work', platforms:['Discord','IRC'],
       links:[{platform:'Discord',url:'https://discord.gg/example'}], logo:'abcdef0123456789'}]}
@@ -122,7 +122,7 @@ test('signed interactions in workerd with local D1 and simulated Discord', async
     assert.equal(panel.flags,32768)
     assert.equal(panel.content,null)
     assert.equal(panel.components[0].accent_color,undefined)
-    assert.equal(panel.components[0].components[0].content,'## Hey, I’m Whomsky.\nHello Available')
+    assert.equal(panel.components[0].components[0].content,'## Hey, I’m Whomsky.\nHello')
     assert.equal(panel.components[0].components.find(c=>c.type===14).divider,false)
     assert.doesNotMatch(JSON.stringify(panel),/hi@whomsky/)
     assert.match(panel.components[0].components.at(-1).content,/Legal notice.*Privacy notice/)

@@ -19,12 +19,15 @@ const copyLabel = de ? 'E-Mail-Adresse kopieren' : 'Copy email address'
           <Mail width="20" height="20" aria-hidden="true" />
           <span class="link-label">{p.email}</span>
         </a>
-        <button type="button" hidden aria-label={copyLabel} title={copyLabel}
-          data-copied={de ? 'E-Mail-Adresse kopiert' : 'Email copied'}
-          data-error={de ? 'Bitte die Adresse manuell kopieren.' : 'Please copy the address manually.'}>
-          <Copy width="16" height="16" aria-hidden="true" />
-          <Check width="16" height="16" aria-hidden="true" />
-        </button>
+        <div class="copy">
+          <button type="button" hidden aria-label={copyLabel}
+            data-copied={de ? 'E-Mail-Adresse kopiert' : 'Email copied'}
+            data-error={de ? 'Bitte die Adresse manuell kopieren.' : 'Please copy the address manually.'}>
+            <Copy width="16" height="16" aria-hidden="true" />
+            <Check width="16" height="16" aria-hidden="true" />
+          </button>
+          <span role="status"></span>
+        </div>
       </div>
       {p.discordInvite?.startsWith('https://discord.gg/') && (
         <a href={p.discordInvite} rel="noreferrer">
@@ -40,7 +43,6 @@ const copyLabel = de ? 'E-Mail-Adresse kopieren' : 'Copy email address'
           </a>
         </div>
       )}
-      <span role="status"></span>
     </div>
   </div>
   <p class="business">{p.contact[de ? 'de' : 'en']}</p>
@@ -54,19 +56,21 @@ const copyLabel = de ? 'E-Mail-Adresse kopieren' : 'Copy email address'
     copy.hidden = false
     let reset: number
     copy.addEventListener('click', async () => {
-      clearTimeout(reset)
+      let copied = false
       try {
         await navigator.clipboard.writeText(address.innerText.trim())
-        copy.classList.add('copied')
-        feedback.textContent = copy.dataset.copied!
+        copied = true
       } catch {
         window.getSelection()?.selectAllChildren(address)
-        feedback.textContent = copy.dataset.error!
       }
+      clearTimeout(reset)
+      copy.classList.toggle('copied', copied)
+      feedback.textContent = copied ? copy.dataset.copied! : copy.dataset.error!
+      for (const animation of feedback.getAnimations()) animation.currentTime = 0
       reset = window.setTimeout(() => {
         feedback.textContent = ''
         copy.classList.remove('copied')
-      }, 2400)
+      }, copied ? 1800 : 3000)
     })
   }
 </script>
@@ -81,7 +85,7 @@ const copyLabel = de ? 'E-Mail-Adresse kopieren' : 'Copy email address'
   }
   .inquiry p { font-size: 18px; letter-spacing: -.01em; }
   .business { max-width: none; font-size: 14px; }
-  .channels { position: relative; }
+  .copy { position: relative; margin-left: 4px; }
   .email, a { display: flex; align-items: center; }
   a {
     font-size: 17px;
@@ -91,26 +95,46 @@ const copyLabel = de ? 'E-Mail-Adresse kopieren' : 'Copy email address'
   }
   .profile { margin-top: 6px; font-size: 13px; color: var(--muted); }
   .profile a { display: inline; font-size: inherit; white-space: nowrap; }
-  .channels :global(svg) { flex-shrink: 0; stroke-width: 1.7; }
+  .channels :global(svg) { flex-shrink: 0; }
   button:not([hidden]) {
     display: grid;
     place-items: center;
     width: 36px;
     height: 36px;
-    margin-left: 4px;
     background: none;
     color: var(--muted);
     border: 0;
     cursor: pointer;
   }
   button:hover { color: var(--ink); }
-  button.copied :global(svg:first-child), button:not(.copied) :global(svg:last-child) { display: none; }
+  button :global(svg) { grid-area: 1 / 1; }
+  button.copied :global(svg:first-child), button:not(.copied) :global(svg:last-child) { opacity: 0; }
   [role=status] {
     position: absolute;
-    bottom: 100%;
-    left: 0;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    translate: -50% 0;
+    width: max-content;
+    max-width: 164px;
+    pointer-events: none;
+    text-align: center;
     font-size: 12px;
-    color: var(--muted);
+    line-height: 1.35;
+  }
+  [role=status]:not(:empty) {
+    background: var(--paper);
+    padding: 3px 6px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button :global(svg) { transition: opacity 160ms ease-in-out; }
+    button.copied + [role=status] { animation: float-up 1800ms ease-out both; }
+  }
+  @keyframes float-up {
+    from { opacity: 0; transform: translateY(5px); }
+    12% { opacity: 1; transform: translateY(0); }
+    78% { opacity: 1; transform: translateY(-5px); }
+    to { opacity: 0; transform: translateY(-14px); }
   }
   @media (max-width: 700px) {
     .inquiry { grid-template-columns: 1fr; gap: 20px; }

@@ -27,10 +27,7 @@ for (const roles of Object.values(groups)) {
   <section class="intro">
     <h1>{de ? 'Hey, ich bin' : 'Hey, I’m'} {p.alias}.</h1>
     <p>{p.intro[de ? 'de' : 'en']}</p>
-    <div class="availability">
-      {p.availability[de ? 'de' : 'en']}
-      <a class="jump" href="#contact"><span class="link-label">{de ? 'Schreib mir' : 'Get in touch'}</span> <span aria-hidden="true">↓</span></a>
-    </div>
+    <a class="jump" href="#contact"><span class="link-label">{de ? 'Schreib mir' : 'Get in touch'}</span> <span aria-hidden="true">↓</span></a>
   </section>
 
   <section class="selected">
@@ -107,14 +104,47 @@ for (const roles of Object.values(groups)) {
   const intro = opening.querySelector<HTMLElement>('.intro')!
   const identities = opening.querySelectorAll<HTMLElement>('.identity')
   const header = document.querySelector('header')!
+  let pending = 0
+  let resizing: ResizeObserver | undefined
+  function cancelReveal() {
+    clearTimeout(pending)
+    resizing?.disconnect()
+  }
+  window.addEventListener('wheel', cancelReveal, {passive: true})
+  window.addEventListener('touchmove', cancelReveal, {passive: true})
+  window.addEventListener('pointerdown', cancelReveal)
+  window.addEventListener('keydown', cancelReveal)
+
+  function revealEntry(entry: HTMLElement) {
+    cancelReveal()
+    // Wait for the fold to settle, including browsers that animate native details.
+    resizing = new ResizeObserver(() => {
+      clearTimeout(pending)
+      pending = window.setTimeout(measure, 60)
+    })
+    resizing.observe(entry)
+    function measure() {
+      cancelReveal()
+      if (!entry.matches('details[open], article:has(button[aria-expanded="true"])')) return
+      const rect = entry.getBoundingClientRect()
+      const limit = header.getBoundingClientRect().bottom
+      if (rect.top >= limit - 1 && rect.bottom <= innerHeight + 1) return
+      // For tall entries, keep the heading in view.
+      const delta = Math.min(rect.top - limit - 8, Math.max(0, rect.bottom - innerHeight + 8))
+      if (Math.abs(delta) > 1) window.scrollBy({top: delta})
+    }
+  }
+
   const buttons = opening.querySelectorAll<HTMLButtonElement>('article button')
   buttons.forEach(button => button.addEventListener('click', () => {
     const previous = opening.querySelector<HTMLButtonElement>('article button[aria-expanded="true"]')
     previous?.setAttribute('aria-expanded', 'false')
     if (previous === button) return
 
-    button.closest('article')!.dataset.toggled = ''
+    const article = button.closest('article')!
+    article.dataset.toggled = ''
     button.setAttribute('aria-expanded', 'true')
+    revealEntry(article)
 
     // Keep the new title visible while the preceding description folds away.
     if (!previous || !(previous.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING)) return
@@ -133,8 +163,11 @@ for (const roles of Object.values(groups)) {
   experience.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return
     const summary = event.target.closest('summary')
+    if (!summary) return
+    const entry = summary.closest('details')!
+    if (!entry.open) revealEntry(entry)
     const previous = experience.querySelector<HTMLDetailsElement>('details[open]')
-    if (!summary || !previous || previous.contains(summary) ||
+    if (!previous || previous.contains(summary) ||
         !(previous.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING)) return
 
     const closing = new ResizeObserver(() => {

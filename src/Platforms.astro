@@ -5,7 +5,6 @@ import Twitch from '@tabler/icons/outline/brand-twitch.svg'
 import Reddit from '@tabler/icons/outline/brand-reddit.svg'
 import Jira from '@tabler/icons/outline/brand-jira.svg'
 import Gamepad from '@tabler/icons/outline/device-gamepad-2.svg'
-import Cube from '@tabler/icons/outline/cube.svg'
 import Hash from '@tabler/icons/outline/hash.svg'
 import World from '@tabler/icons/outline/world.svg'
 import Mastodon from '@tabler/icons/outline/brand-mastodon.svg'
@@ -13,7 +12,7 @@ import Mastodon from '@tabler/icons/outline/brand-mastodon.svg'
 interface Props { names?: string[]; de: boolean }
 const { names = [], de } = Astro.props
 const icons = new Map(Object.entries({
-  Discord, YouTube, Twitch, Reddit, Jira, Mastodon, FiveM: Gamepad, Minecraft: Cube, IRC: Hash, Web: World
+  Discord, YouTube, Twitch, Reddit, Jira, Mastodon, FiveM: Gamepad, Minecraft: Gamepad, IRC: Hash, Web: World
 }))
 ---
 {names.length > 0 && (

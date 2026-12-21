@@ -20,7 +20,6 @@ function face(name:string, weight:number) {
   return (openSync(path) as Font).getVariation({wght:weight})
 }
 const sans = face('dm-sans',620)
-const small = face('dm-sans',480)
 const serif = face('source-serif-4',540)
 function line(font:Font, value:string, y:number, size:number, max:number, fill:string, right=false) {
   const run = font.layout(value)
@@ -41,7 +40,6 @@ export async function GET({props:{card}}:{props:{card:Card}}) {
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">' +
     '<rect width="1200" height="630" fill="#faf9f4"/>' +
     line(sans,card.alias,107,48,530,ink) +
-    line(small,card.caption,105,29,475,'#515c56',true) +
     line(serif,card.first,card.second ? 289 : 348,89,1040,ink) +
     line(serif,card.second,396,89,1040,'#48735f') +
     line(sans,card.path,550,32,650,ink,true) + '</svg>'

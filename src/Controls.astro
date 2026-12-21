@@ -88,7 +88,7 @@ const label = de ? 'Switch to English' : 'Auf Deutsch wechseln'
     text-underline-offset: 4px;
   }
   .controls :is(a, button):hover { color: var(--ink); }
-  button :global(svg) { grid-area: 1 / 1; stroke-width: 1.7; }
+  button :global(svg) { grid-area: 1 / 1; }
   [data-next="dark"] :global(svg:first-child),
   [data-next="light"] :global(svg:last-child) { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {

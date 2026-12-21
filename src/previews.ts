@@ -14,7 +14,7 @@ export function preview(page: Page, lang: Language) {
   const socialDescription = section.socialDescription?.[lang]?.trim() || description
   const home = page === 'home'
   const card = {
-    alias: profile.alias, caption: home ? profile.availability[lang] : '',
+    alias: profile.alias,
     first: home ? metadata.home.headline[lang] : socialTitle,
     second: home ? metadata.home.subline[lang] : '',
     path: 'whomsky.com' + (routes[page][lang] === '/' ? '' : routes[page][lang].slice(0,-1)),
@@ -34,7 +34,7 @@ export function discordEmbed(page: Page, lang: Language, site: URL) {
   const url = new URL(routes[page][lang],site).href
   const text = (content:string) => ({type:10,content})
   const button = (label:string, href:string) => ({type:2, style:5, label:label.slice(0,80), url:href})
-  const description = home ? [profile.intro[lang],profile.availability[lang]].join(' ') : socialDescription
+  const description = home ? profile.intro[lang] : socialDescription
   const header = text('## [' + socialTitle + '](' + url + ')\n' + description)
   const buttons = {type:1,components:home
     ? [button(settings.portfolio[lang],url),button(settings.contact[lang],url+'#contact')]

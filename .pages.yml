@@ -47,14 +47,14 @@ content:
         type: object
         fields:
           - {name: portfolio, label: "Portfolio button", type: string, required: true, localized: true}
-          - {name: contact, label: "Contact button", description: "Discord uses the introduction and availability from Portfolio for the homepage preview.", type: string, required: true, localized: true}
+          - {name: contact, label: "Contact button", description: "Discord uses the introduction from Portfolio for the homepage preview.", type: string, required: true, localized: true}
   - name: workshop
     label: Whombot
     type: file
     i18n: {scheme: fields}
     path: src/contentdata/workshop.json
     fields:
-      - {name: prompt, label: "Welcome panel contact prompt", type: text, required: true, description: "Edit the intro, availability and Selected work in Portfolio. Discord uses the English version."}
+      - {name: prompt, label: "Welcome panel contact prompt", type: text, required: true, description: "Edit the intro and Selected work in Portfolio. Discord uses the English version."}
       - {name: start, label: "Conversation button (up to 45 characters)", type: string, required: true}
       - {name: portfolio, label: "Portfolio button", type: string, required: true}
       - {name: logos, label: "Show small logos inside expanded entries", type: boolean}
@@ -68,7 +68,6 @@ content:
     fields:
       - {name: alias, label: "Display name", type: string, required: true}
       - {name: intro, localized: true, label: "Introduction", type: text, required: true}
-      - {name: availability, localized: true, label: "Availability", type: string, required: true}
       - {name: invitation, localized: true, label: "Project inquiry prompt", type: text, required: true}
       - {name: contact, localized: true, label: "Contact", type: text, required: true}
       - {name: email, label: "Public work email", type: string, required: true}
