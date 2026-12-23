@@ -91,7 +91,7 @@ content:
           - {name: name, label: "Organization", type: string, required: true}
           - {name: title, localized: true, label: "Title", type: string, required: true}
           - {name: dates, localized: true, label: "Dates", type: string, required: true, description: "The first month and year in English (e.g. Sep 2026) determine the order within each category in both languages."}
-          - {name: platforms, label: "Platforms", type: string, list: true}
+          - {name: platforms, label: "Platforms & Tools", type: string, list: true}
           - name: references
             label: Reference links
             type: object

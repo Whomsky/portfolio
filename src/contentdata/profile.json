@@ -302,25 +302,27 @@
     {
       "name": "Mojang Studios",
       "resume": {
-        "en": "Resolved Minecraft support requests, escalated complex cases and wrote templates for automated replies.",
-        "de": "Spieleranfragen zu Minecraft bearbeitet, komplexe Fälle weitergeleitet und Vorlagen für automatische Antworten erstellt."
+        "en": "As an independent advisor, I resolved Minecraft support requests, escalated complex cases and wrote templates for automated replies.",
+        "de": "Als unabhängiger Berater Minecraft-Spielern geholfen, komplexe Fälle weitergeleitet und Vorlagen für automatische Antworten erstellt."
       },
       "title": {
         "en": "Player Support Advisor",
-        "de": "Unabhängiger Kundenberater"
+        "de": "Kundenberater im Spielersupport"
       },
       "dates": {
         "en": "Feb 2022 to Feb 2023",
         "de": "Feb. 2022 bis Feb. 2023"
       },
-      "platforms": [],
+      "platforms": [
+        "Helpdesk"
+      ],
       "category": {
         "en": "Support & QA",
         "de": "Support & QA"
       },
       "description": {
-        "en": "I provided remote first-line support for Minecraft players, answering gameplay questions and troubleshooting bugs. I resolved issues directly or passed more complex cases to Mojang’s internal support team with notes on what I’d found. I also maintained the internal knowledge base and wrote templates for automated replies.",
-        "de": "Ich habe remote im First-Level-Support für Minecraft gearbeitet, Fragen zum Spiel beantwortet und Fehler analysiert. Was ich nicht direkt lösen konnte, habe ich mit meinen bisherigen Ergebnissen an Mojangs internes Support-Team weitergeleitet. Außerdem habe ich die interne Wissensdatenbank gepflegt und Textbausteine für automatische Antworten geschrieben."
+        "en": "As an independent advisor, I provided remote first-line support for Minecraft players, answering gameplay questions and troubleshooting bugs. I resolved issues directly or passed more complex cases to Mojang’s internal support team with notes on what I’d found. I also maintained the internal knowledge base and wrote templates for automated replies.",
+        "de": "Als unabhängiger Berater habe ich remote im First-Level-Support für Minecraft gearbeitet, Fragen zum Spiel beantwortet und Fehler analysiert. Was ich nicht direkt lösen konnte, habe ich mit meinen bisherigen Ergebnissen an Mojangs internes Support-Team weitergeleitet. Außerdem habe ich die interne Wissensdatenbank gepflegt und Textbausteine für automatische Antworten geschrieben."
       },
       "references": [
         {
