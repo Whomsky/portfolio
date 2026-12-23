@@ -266,13 +266,13 @@
       ]
     },
     {
-      "name": "Mojang Bug Tracker",
+      "name": "Mojang Studios",
       "resume": {
         "en": "Triage Minecraft bug reports, help players submit issues and track them in Jira.",
         "de": "Minecraft-Fehlermeldungen in Jira prüfen, Spieler beim Melden unterstützen und die Bearbeitung verfolgen."
       },
       "title": {
-        "en": "Helper",
+        "en": "Bug Tracker Helper",
         "de": "Helfer"
       },
       "dates": {
@@ -293,7 +293,7 @@
       "feature": 1,
       "references": [
         {
-          "label": "Mojang Bug Tracker",
+          "label": "Mojang Jira Bug Tracker",
           "url": "https://bugs.mojang.com/",
           "platform": "Jira"
         }
