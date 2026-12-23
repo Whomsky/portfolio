@@ -306,7 +306,7 @@
         "de": "Spieleranfragen zu Minecraft bearbeitet, komplexe Fälle weitergeleitet und Vorlagen für automatische Antworten erstellt."
       },
       "title": {
-        "en": "Independent Player Support Advisor",
+        "en": "Player Support Advisor",
         "de": "Unabhängiger Kundenberater"
       },
       "dates": {
@@ -323,7 +323,14 @@
       "description": {
         "en": "I provided remote first-line support for Minecraft players, answering gameplay questions and troubleshooting bugs. I resolved issues directly or passed more complex cases to Mojang’s internal support team with notes on what I’d found. I also maintained the internal knowledge base and wrote templates for automated replies.",
         "de": "Ich habe remote im First-Level-Support für Minecraft gearbeitet, Fragen zum Spiel beantwortet und Fehler analysiert. Was ich nicht direkt lösen konnte, habe ich mit meinen bisherigen Ergebnissen an Mojangs internes Support-Team weitergeleitet. Außerdem habe ich die interne Wissensdatenbank gepflegt und Textbausteine für automatische Antworten geschrieben."
-      }
+      },
+      "references": [
+        {
+          "label": "Minecraft Help",
+          "url": "https://help.minecraft.net",
+          "platform": ""
+        }
+      ]
     },
     {
       "name": "Green-bot",
