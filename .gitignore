@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env*
+previews/
+.dev.vars*
+.wrangler/
+wrangler*.json*
+/workshop/
+*.pem
+*.key
+*.sqlite*
+*.db
+*.log

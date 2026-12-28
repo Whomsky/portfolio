@@ -1,0 +1,50 @@
+{
+  "home": {
+    "title": {
+      "en": "Whomsky",
+      "de": "Whomsky"
+    },
+    "description": {
+      "en": "I’m Whomsky, a game developer and founder of Halfdusk based in Germany. I’ve also moderated the Minecraft and Cities: Skylines communities.",
+      "de": "Ich bin Whomsky, Spieleentwickler aus Deutschland und Gründer von Halfdusk. Als Moderator habe ich die Communities von Minecraft und Cities: Skylines betreut."
+    },
+    "headline": {
+      "en": "Game development",
+      "de": "Spieleentwicklung"
+    },
+    "subline": {
+      "en": "& community management",
+      "de": "& Community-Management"
+    }
+  },
+  "imprint": {
+    "title": {
+      "en": "Legal notice",
+      "de": "Impressum"
+    },
+    "description": {
+      "en": "Business details and legal contact information for Whomsky.",
+      "de": "Anbieterangaben und rechtliche Kontaktinformationen für Whomsky."
+    }
+  },
+  "privacy": {
+    "title": {
+      "en": "Privacy notice",
+      "de": "Datenschutzerklärung"
+    },
+    "description": {
+      "en": "How I handle your data when you visit my website or contact me by email or on Discord.",
+      "de": "Wie ich deine Daten beim Besuch meiner Website und bei Kontakt per E-Mail oder Discord verarbeite."
+    }
+  },
+  "discord": {
+    "portfolio": {
+      "en": "View portfolio",
+      "de": "Portfolio ansehen"
+    },
+    "contact": {
+      "en": "Get in touch",
+      "de": "Schreib mir"
+    }
+  }
+}

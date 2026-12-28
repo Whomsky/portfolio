@@ -1,0 +1,104 @@
+{
+  "sections": [
+    {
+      "heading": {
+        "en": "Visiting this site",
+        "de": "Beim Besuch dieser Website"
+      },
+      "text": {
+        "en": "This portfolio runs on GitHub Pages. Your browser sends GitHub your IP address, the requested URL and technical information such as your browser type so it can load the page. I rely on my legitimate interest in running a reliable, secure website under Article 6(1)(f) GDPR. Without an IP address, the site cannot be delivered.\n\nGitHub logs IP addresses for security. GitHub determines how long it needs those logs based on the purpose and its legal obligations. I keep no separate visitor logs. GitHub may process data in the US. GitHub describes its use of the EU-U.S. Data Privacy Framework and the European Commission’s standard contractual clauses in its privacy statement.",
+        "de": "Dieses Portfolio wird über GitHub Pages bereitgestellt. Dein Browser übermittelt GitHub beim Seitenaufruf deine IP-Adresse, die angeforderte URL und technische Angaben wie den Browsertyp. Ohne IP-Adresse lässt sich die Seite nicht ausliefern. Mein berechtigtes Interesse liegt im sicheren und zuverlässigen Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).\n\nGitHub speichert IP-Adressen zu Sicherheitszwecken. Die Speicherdauer richtet sich bei GitHub nach dem jeweiligen Zweck und gesetzlichen Pflichten. Ich führe keine eigenen Besucherprotokolle. GitHub kann Daten in den USA verarbeiten. In seiner Datenschutzerklärung erläutert GitHub, wann es sich auf das EU-U.S. Data Privacy Framework oder die Standardvertragsklauseln der Europäischen Kommission stützt."
+      },
+      "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+      "link": {
+        "en": "GitHub privacy statement",
+        "de": "Datenschutzerklärung von GitHub"
+      }
+    },
+    {
+      "heading": {
+        "en": "Language and appearance",
+        "de": "Sprache und Darstellung"
+      },
+      "text": {
+        "en": "English is the default. The German pages have their own URLs. I use no analytics, advertising cookies or external font services. The images and fonts are served with the site.\n\nThe theme follows your device until you choose light or dark. To keep your choice as you move between pages, the site stores just “light” or “dark” in this tab’s session storage. This setting stays in your browser and normally disappears when you close the tab. It is used only for the display setting you request under section 25(2) no. 2 TDDDG.",
+        "de": "Die Startseite ist auf Englisch. Die deutschen Seiten haben eigene URLs. Ich verwende keine Webanalyse, Werbe-Cookies oder externen Schriftanbieter. Bilder und Schriften werden zusammen mit der Website geladen.\n\nDie Darstellung folgt deiner Geräteeinstellung, bis du den hellen oder dunklen Modus auswählst. Damit deine Wahl beim Seitenwechsel erhalten bleibt, speichert die Website nur „light“ oder „dark“ im Sitzungsspeicher dieses Tabs. Der Wert bleibt im Browser und wird üblicherweise beim Schließen des Tabs gelöscht. Er dient ausschließlich der von dir gewünschten Darstellung (§ 25 Abs. 2 Nr. 2 TDDDG)."
+      }
+    },
+    {
+      "heading": {
+        "en": "Getting in touch",
+        "de": "Kontaktaufnahme"
+      },
+      "text": {
+        "en": "If you email, call or message me on Discord, I use the contact details and information you provide to respond. My email or telephone provider processes the information needed to deliver your message or call. Contact is voluntary. I need a way to reach you if you want a reply.\n\nFor your own contract or steps you request before a contract, I rely on Article 6(1)(b) GDPR. For other inquiries, including those on behalf of a company, I rely on my legitimate interest in answering correspondence under Article 6(1)(f) GDPR.",
+        "de": "Wenn du mir per E-Mail oder Discord schreibst oder mich anrufst, nutze ich deine Kontaktdaten und den Inhalt deiner Anfrage, um dir zu antworten. Mein E-Mail- oder Telefonanbieter verarbeitet die Daten, die für die Übermittlung nötig sind. Die Kontaktaufnahme ist freiwillig. Für eine Antwort brauche ich eine Möglichkeit, dich zu erreichen.\n\nGeht es um deinen eigenen Vertrag oder um vorvertragliche Schritte auf deinen Wunsch, gilt Art. 6 Abs. 1 lit. b DSGVO. Bei anderen Anfragen, etwa im Namen eines Unternehmens, ist mein berechtigtes Interesse an der Beantwortung der Korrespondenz die Grundlage (Art. 6 Abs. 1 lit. f DSGVO)."
+      }
+    },
+    {
+      "heading": {
+        "en": "Discord",
+        "de": "Discord"
+      },
+      "text": {
+        "en": "The links open my Discord profile or invite you to Whomsky’s Workshop. No Discord widget loads when you visit this website. If you send me a message, I use your Discord user ID, visible profile details and message to reply. You can also use email. Discord processes data under its own privacy policy.\n\nIn the Workshop, the bot creates a private thread for you and me. Server administrators, people with permission to manage threads and anyone explicitly added can also see it. Closing locks and archives the thread on Discord without deleting it. I review archived threads for deletion under the retention criteria below.",
+        "de": "Die Links führen zu meinem Discord-Profil oder zu einer Einladung für Whomsky’s Workshop. Diese Website lädt kein Discord-Widget. Wenn du mir dort schreibst, nutze ich deine Nutzer-ID, sichtbare Profilangaben und deine Nachricht, um dir zu antworten. Alternativ kannst du mir eine E-Mail schreiben. Discord verarbeitet Daten nach seiner eigenen Datenschutzerklärung.\n\nIm Workshop erstellt der Bot einen privaten Thread für dich und mich. Serveradministratoren, Personen mit der Berechtigung zur Thread-Verwaltung und ausdrücklich hinzugefügte Personen können ihn ebenfalls einsehen. Beim Schließen wird der Thread auf Discord gesperrt und archiviert. Er bleibt bestehen, bis er gelöscht wird. Ich prüfe archivierte Threads nach den unten genannten Kriterien auf Löschung."
+      },
+      "url": "https://discord.com/privacy",
+      "link": {
+        "en": "Discord privacy policy",
+        "de": "Datenschutzerklärung von Discord"
+      }
+    },
+    {
+      "heading": {
+        "en": "How the Workshop bot works",
+        "de": "So funktioniert der Workshop-Bot"
+      },
+      "text": {
+        "en": "Cloudflare Workers processes your initial message to post it in the Discord thread. The bot does not keep a transcript or listen to subsequent messages. To prevent duplicate threads, limit spam and reopen conversations, I store your Discord user ID, the thread ID, creation time and status in Cloudflare D1. I remove the index entry when I delete the thread using the bot. I rely on my legitimate interest in organising and protecting the inbox under Article 6(1)(f) GDPR.\n\nCloudflare may process data outside the European Economic Area. Its privacy policy explains the EU-U.S. Data Privacy Framework and the standard contractual clauses used for international transfers.",
+        "de": "Cloudflare Workers verarbeitet deine erste Nachricht, um sie im Discord-Thread zu veröffentlichen. Der Bot speichert keine Gesprächsprotokolle und liest nachfolgende Nachrichten nicht mit. Damit ich doppelte Threads vermeiden, Spam begrenzen und Gespräche wieder öffnen kann, speichere ich deine Discord-Nutzer-ID, die Thread-ID, die Erstellungszeit und den Status in Cloudflare D1. Beim Löschen des Threads über den Bot entferne ich den Eintrag. Grundlage ist mein berechtigtes Interesse, die Anfragen zu organisieren und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO).\n\nCloudflare kann Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten. Die Datenschutzerklärung von Cloudflare erläutert das EU-U.S. Data Privacy Framework und die Standardvertragsklauseln für internationale Datenübermittlungen."
+      },
+      "url": "https://www.cloudflare.com/privacypolicy/",
+      "link": {
+        "en": "Cloudflare privacy policy",
+        "de": "Datenschutzerklärung von Cloudflare"
+      }
+    },
+    {
+      "heading": {
+        "en": "How long I keep correspondence",
+        "de": "Speicherdauer der Korrespondenz"
+      },
+      "text": {
+        "en": "I delete correspondence when the inquiry or contract is complete and I no longer need the information. If I must retain business records by law, I keep them for the required period under Article 6(1)(c) GDPR. If needed to establish or defend legal claims, I keep the relevant records until the claims are resolved or time-barred under Article 6(1)(f) GDPR.",
+        "de": "Ich lösche die Korrespondenz, sobald die Anfrage oder der Auftrag abgeschlossen ist und ich die Daten nicht mehr benötige. Bei gesetzlichen Aufbewahrungspflichten bewahre ich Geschäftsunterlagen für die vorgeschriebene Dauer auf (Art. 6 Abs. 1 lit. c DSGVO). Muss ich Ansprüche geltend machen oder abwehren, behalte ich die dafür erforderlichen Unterlagen bis zur Klärung oder Verjährung (Art. 6 Abs. 1 lit. f DSGVO)."
+      }
+    },
+    {
+      "heading": {
+        "en": "Your right to object",
+        "de": "Dein Widerspruchsrecht"
+      },
+      "text": {
+        "en": "You may object at any time to processing based on legitimate interests for reasons relating to your particular situation. I will stop unless I can show compelling legitimate grounds that override your interests, rights and freedoms or I need the data for legal claims. You can contact me using the details above.",
+        "de": "Wenn ich Daten aufgrund berechtigter Interessen verarbeite, kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen. Ich beende die Verarbeitung, sofern ich keine zwingenden schutzwürdigen Gründe nachweisen kann, die deine Interessen, Rechte und Freiheiten überwiegen, oder die Daten für Rechtsansprüche benötige. Nutze dafür die Kontaktdaten oben."
+      }
+    },
+    {
+      "heading": {
+        "en": "Your other rights",
+        "de": "Deine weiteren Rechte"
+      },
+      "text": {
+        "en": "You can ask for access to your personal data and, where applicable, correction, erasure, restriction or data portability. Where processing relies on consent, you can withdraw it at any time for the future. I do not use automated decision-making or profiling.\n\nYou can lodge a complaint with a data protection authority, for example where you live, work or believe an infringement occurred. In Bavaria you can contact the Bavarian Data Protection Authority.",
+        "de": "Du hast das Recht auf Auskunft über deine personenbezogenen Daten und, soweit die Voraussetzungen vorliegen, auf Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen. Ich nutze keine automatisierten Entscheidungen und kein Profiling.\n\nDu kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, etwa an deinem Wohnort, deinem Arbeitsplatz oder am Ort des vermuteten Verstoßes. In Bayern kannst du dich an das Bayerische Landesamt für Datenschutzaufsicht wenden."
+      },
+      "url": "https://www.lda.bayern.de/de/beschwerde.html",
+      "link": {
+        "en": "File a complaint with the BayLDA (German)",
+        "de": "Beschwerde beim BayLDA einreichen"
+      }
+    }
+  ]
+}
